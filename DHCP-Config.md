@@ -209,13 +209,12 @@ subnet 172.16.1.0 netmask 255.255.255.0 {
 <pre><code class="language-bash">sudo nano /etc/dhcp/dhcpd.conf
 </code></pre>
 <p>Replace the existing contents with the following complete configuration, which includes the failover peer block:</p>
-<pre><code class="language-conf"># Global settings
+<pre><code class="language-conf">
 default-lease-time 600;
 max-lease-time 7200;
 authoritative;
 log-facility local7;
 
-# Failover peer declaration (must appear before the subnet block)
 failover peer "dhcp-failover" {
   primary;
   address 172.16.1.10;
@@ -229,7 +228,6 @@ failover peer "dhcp-failover" {
   load balance max seconds 3;
 }
 
-# Subnet declaration
 subnet 172.16.1.0 netmask 255.255.255.0 {
 
   pool {
@@ -267,13 +265,12 @@ subnet 172.16.1.0 netmask 255.255.255.0 {
 <pre><code class="language-bash">sudo nano /etc/dhcp/dhcpd.conf
 </code></pre>
 <p>The secondary server's configuration is nearly identical to the primary, with two critical differences: the role keyword changes from <code>primary</code> to <code>secondary</code>, and the <code>address</code> and <code>peer address</code> values are swapped. The <code>mclt</code> and <code>split</code> directives are <strong>not included</strong> on the secondary — they are only valid on the primary and will cause an error if placed in the secondary's config.</p>
-<pre><code class="language-conf"># Global settings
+<pre><code class="language-conf">
 default-lease-time 600;
 max-lease-time 7200;
 authoritative;
 log-facility local7;
 
-# Failover peer declaration
 failover peer "dhcp-failover" {
   secondary;
   address 172.16.1.11;
@@ -285,7 +282,6 @@ failover peer "dhcp-failover" {
   load balance max seconds 3;
 }
 
-# Subnet declaration
 subnet 172.16.1.0 netmask 255.255.255.0 {
 
   pool {
