@@ -87,41 +87,41 @@ Lease Time (Maximum) | 7200 seconds | 7200 seconds
 <pre><code class="language-bash">sudo vi /etc/dhcp/dhcpd.conf
 </code></pre>
 <p>The file contains a large amount of commented-out example text. You can either clear the file entirely and replace it with the configuration below, or scroll through and find the relevant sections to edit. Clearing and replacing is easier and less error-prone for a fresh setup. Replace the entire contents with the following:</p>
-```
-# Global DHCP server settings
-# These apply to all subnets unless overridden at the subnet level
 
-default-lease-time 600;
-max-lease-time 7200;
+```# Global DHCP server settings```
+```# These apply to all subnets unless overridden at the subnet level```
 
-# This setting tells the DHCP server that it is the authoritative
-# server for the network. This means it will respond to clients
-# even if they request an address outside its known range.
-authoritative;
+```default-lease-time 600;```
+```max-lease-time 7200;```
 
-# Log DHCP activity to the system log
-log-facility local7;
+```# This setting tells the DHCP server that it is the authoritative```
+```# server for the network. This means it will respond to clients```
+```# even if they request an address outside its known range.```
+```authoritative;```
 
-# Subnet declaration for the 172.16.1.0/24 network
-subnet 172.16.1.0 netmask 255.255.255.0 {
+```# Log DHCP activity to the system log```
+```log-facility local7;```
 
-  # The range of IP addresses to assign to clients
-  range 172.16.1.100 172.16.1.150;
+```# Subnet declaration for the 172.16.1.0/24 network```
+```subnet 172.16.1.0 netmask 255.255.255.0 {```
 
-  # The default gateway that clients should use
-  option routers 172.16.1.2;
+  ```# The range of IP addresses to assign to clients```
+  ```range 172.16.1.100 172.16.1.150;```
 
-  # The subnet mask to send to clients
-  option subnet-mask 255.255.255.0;
+  ```# The default gateway that clients should use```
+  ```option routers 172.16.1.2;```
 
-  # DNS servers for clients to use for name resolution
-  option domain-name-servers 8.8.8.8;
+  ```# The subnet mask to send to clients```
+  ```option subnet-mask 255.255.255.0;```
 
-  # Optional: domain name to assign to clients
-  option domain-name "ddc1.local";
+  ```# DNS servers for clients to use for name resolution```
+  ```option domain-name-servers 8.8.8.8;```
 
-}
-```
+  ```# Optional: domain name to assign to clients```
+  ```option domain-name "ddc1.local";```
+
+```}```
+
 <p>&nbsp;</p>
 <p>Here is a more detailed explanation of the key lines:</p>
 <ul>
