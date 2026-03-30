@@ -2,40 +2,8 @@
 <body>
 <!--StartFragment--><html><head></head><body><h1>DHCP Server Setup Guide — Ubuntu Server (Core / Minimal Install)</h1>
 <p>This guide walks through the complete process of installing, configuring, and verifying a DHCP server on Ubuntu Server using the <code>isc-dhcp-server</code> package. It is written for administrators who may be setting up a DHCP server for the first time, so every step is explained in full detail with the reasoning behind each action. A second server configured for redundancy is also covered, followed by a complete testing and verification section.</p>
-<hr>
-<h2>Table of Contents</h2>
-<ul>
-<li><a href="https://claude.ai/chat/55e4ada9-1436-4da6-b4ed-32cc29166640#environment-overview">Environment Overview</a></li>
-<li><a href="https://claude.ai/chat/55e4ada9-1436-4da6-b4ed-32cc29166640#part-1--primary-dhcp-server-dhcp01-ddc1">Part 1 — Primary DHCP Server (dhcp01-ddc1)</a>
-<ul>
-<li><a href="https://claude.ai/chat/55e4ada9-1436-4da6-b4ed-32cc29166640#preparing-the-system">Preparing the System</a></li>
-<li><a href="https://claude.ai/chat/55e4ada9-1436-4da6-b4ed-32cc29166640#configuring-a-static-ip-address">Configuring a Static IP Address</a></li>
-<li><a href="https://claude.ai/chat/55e4ada9-1436-4da6-b4ed-32cc29166640#installing-the-dhcp-server-package">Installing the DHCP Server Package</a></li>
-<li><a href="https://claude.ai/chat/55e4ada9-1436-4da6-b4ed-32cc29166640#editing-the-dhcp-configuration-file">Editing the DHCP Configuration File</a></li>
-<li><a href="https://claude.ai/chat/55e4ada9-1436-4da6-b4ed-32cc29166640#binding-the-dhcp-service-to-a-network-interface">Binding the DHCP Service to a Network Interface</a></li>
-<li><a href="https://claude.ai/chat/55e4ada9-1436-4da6-b4ed-32cc29166640#enabling-and-starting-the-dhcp-service">Enabling and Starting the DHCP Service</a></li>
-<li><a href="https://claude.ai/chat/55e4ada9-1436-4da6-b4ed-32cc29166640#verifying-the-service-is-running">Verifying the Service is Running</a></li>
-</ul>
-</li>
-<li><a href="https://claude.ai/chat/55e4ada9-1436-4da6-b4ed-32cc29166640#part-2--secondary-dhcp-server-dhcp02-ddc1">Part 2 — Secondary DHCP Server (dhcp02-ddc1)</a>
-<ul>
-<li><a href="https://claude.ai/chat/55e4ada9-1436-4da6-b4ed-32cc29166640#steps-that-are-identical-to-the-primary-server">Steps That Are Identical to the Primary Server</a></li>
-<li><a href="https://claude.ai/chat/55e4ada9-1436-4da6-b4ed-32cc29166640#steps-that-must-be-different-on-the-secondary-server">Steps That Must Be Different on the Secondary Server</a></li>
-<li><a href="https://claude.ai/chat/55e4ada9-1436-4da6-b4ed-32cc29166640#configuring-failover-on-the-primary-server">Configuring Failover on the Primary Server</a></li>
-<li><a href="https://claude.ai/chat/55e4ada9-1436-4da6-b4ed-32cc29166640#configuring-failover-on-the-secondary-server">Configuring Failover on the Secondary Server</a></li>
-<li><a href="https://claude.ai/chat/55e4ada9-1436-4da6-b4ed-32cc29166640#restarting-both-servers-after-failover-configuration">Restarting Both Servers After Failover Configuration</a></li>
-</ul>
-</li>
-<li><a href="https://claude.ai/chat/55e4ada9-1436-4da6-b4ed-32cc29166640#part-3--testing-and-verification">Part 3 — Testing and Verification</a>
-<ul>
-<li><a href="https://claude.ai/chat/55e4ada9-1436-4da6-b4ed-32cc29166640#verifying-the-primary-server-is-serving-leases">Verifying the Primary Server is Serving Leases</a></li>
-<li><a href="https://claude.ai/chat/55e4ada9-1436-4da6-b4ed-32cc29166640#verifying-the-correct-ip-range-is-being-assigned">Verifying the Correct IP Range is Being Assigned</a></li>
-<li><a href="https://claude.ai/chat/55e4ada9-1436-4da6-b4ed-32cc29166640#testing-redundancy--simulating-primary-server-failure">Testing Redundancy — Simulating Primary Server Failure</a></li>
-<li><a href="https://claude.ai/chat/55e4ada9-1436-4da6-b4ed-32cc29166640#confirming-a-client-receives-an-ip-when-the-primary-is-offline">Confirming a Client Receives an IP When the Primary is Offline</a></li>
-</ul>
-</li>
-</ul>
-<hr>
+Note: This page was created with aide from AI tooling including Claude and ChatGPT
+
 <h2>Environment Overview</h2>
 <p>Before starting, it is important to have a clear picture of the network environment being configured. Both servers will serve the same subnet, and their roles are defined in advance.</p>
 
