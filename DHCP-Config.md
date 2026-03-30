@@ -87,7 +87,8 @@ Lease Time (Maximum) | 7200 seconds | 7200 seconds
 <pre><code class="language-bash">sudo vi /etc/dhcp/dhcpd.conf
 </code></pre>
 <p>The file contains a large amount of commented-out example text. You can either clear the file entirely and replace it with the configuration below, or scroll through and find the relevant sections to edit. Clearing and replacing is easier and less error-prone for a fresh setup. Replace the entire contents with the following:</p>
-<pre><code class="language-conf"># Global DHCP server settings
+```
+# Global DHCP server settings
 # These apply to all subnets unless overridden at the subnet level
 
 default-lease-time 600;
@@ -120,7 +121,7 @@ subnet 172.16.1.0 netmask 255.255.255.0 {
   option domain-name "ddc1.local";
 
 }
-</code></pre>
+```
 <p>&nbsp;</p>
 <p>Here is a more detailed explanation of the key lines:</p>
 <ul>
