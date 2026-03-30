@@ -14,8 +14,8 @@ Operating System | Ubuntu Server (minimal) | Ubuntu Server (minimal)
 Static IP Address | 172.16.1.10 | 172.16.1.11
 Subnet | 172.16.1.0/24 | 172.16.1.0/24
 DHCP Scope (Range) | 172.16.1.100 – 172.16.1.150 | 172.16.1.100 – 172.16.1.150
-Default Gateway | 172.16.1.1 | 172.16.1.1
-DNS Server(s) | 8.8.8.8, 8.8.4.4 | 8.8.8.8, 8.8.4.4
+Default Gateway | 172.16.1.2 | 172.16.1.2
+DNS Server(s) | 8.8.8.8 | 8.8.8.8
 Lease Time (Default) | 600 seconds | 600 seconds
 Lease Time (Maximum) | 7200 seconds | 7200 seconds
 
@@ -25,20 +25,6 @@ Lease Time (Maximum) | 7200 seconds | 7200 seconds
 </blockquote>
 <hr>
 <h2>Part 1 — Primary DHCP Server (dhcp01-ddc1)</h2>
-<h3>Preparing the System</h3>
-<p>Before installing any software, it is good practice to update the package lists and upgrade any outdated packages on the system. This ensures that when new packages are installed, they are compatible with the current state of the OS and its libraries.</p>
-<p>Log into the server as a user with <code>sudo</code> privileges and run the following two commands. The first refreshes the list of available packages from Ubuntu's repositories. The second upgrades any packages that have newer versions available.</p>
-<pre><code class="language-bash">sudo apt update
-sudo apt upgrade -y
-</code></pre>
-<p>The <code>-y</code> flag automatically confirms any prompts that would otherwise ask for your approval. After the upgrade completes, it is recommended to reboot the server if a kernel update was applied. You can check whether a reboot is required by running:</p>
-<pre><code class="language-bash">ls /var/run/reboot-required
-</code></pre>
-<p>If that file exists, reboot before continuing:</p>
-<pre><code class="language-bash">sudo reboot
-</code></pre>
-<p>&nbsp;</p>
-<hr>
 <h3>Configuring a Static IP Address</h3>
 <p>A DHCP server must have a static (fixed) IP address. If the DHCP server itself received its IP address from another DHCP server on the network, there is a risk that its IP address could change, which would cause clients to lose contact with it. This section explains how to configure a static IP using Ubuntu's <code>netplan</code> system, which is the default network configuration tool on Ubuntu Server 18.04 and later.</p>
 <p>First, identify the name of the network interface that is connected to the <code>172.16.1.0/24</code> network. Run the following command to list all network interfaces and their current IP assignments:</p>
@@ -49,8 +35,8 @@ sudo apt upgrade -y
 <p>Next, navigate to the directory where netplan configuration files are stored:</p>
 <pre><code class="language-bash">ls /etc/netplan/
 </code></pre>
-<p>This will show one or more <code>.yaml</code> files. There is typically a file named something like <code>00-installer-config.yaml</code> or <code>01-netcfg.yaml</code>. Open the file that exists on your system using <code>nano</code>. Replace the filename below with the one shown in your system:</p>
-<pre><code class="language-bash">sudo nano /etc/netplan/00-installer-config.yaml
+<p>This will show one or more <code>.yaml</code> files. There is typically a file named  <code>/etc/netplan/50-cloud-init.yaml</code> Open the file that exists on your system using <code>vi</code>. Replace the filename below with the one shown in your system:</p>
+<pre><code class="language-bash">sudo vi /etc/netplan/50-cloud-init.yaml
 </code></pre>
 <p>Delete any existing content and replace it exactly with the configuration below. Be careful with the indentation — YAML is whitespace-sensitive and an incorrect indent will cause an error. Two spaces per indent level is the standard for netplan files.</p>
 <pre><code class="language-yaml">network:
@@ -62,11 +48,10 @@ sudo apt upgrade -y
         - 172.16.1.10/24
       routes:
         - to: default
-          via: 172.16.1.1
+          via: 172.16.1.2
       nameservers:
         addresses:
           - 8.8.8.8
-          - 8.8.4.4
 </code></pre>
 <p>A brief explanation of each field:</p>
 <ul>
@@ -75,17 +60,12 @@ sudo apt upgrade -y
 <li><code>routes</code> defines the default gateway — the router that traffic uses to reach destinations outside the local network.</li>
 <li><code>nameservers</code> sets the DNS resolvers the server itself will use for looking up domain names.</li>
 </ul>
-<p>Save the file by pressing <code>Ctrl + O</code>, then press <code>Enter</code> to confirm the filename, then press <code>Ctrl + X</code> to exit.</p>
 <p>Apply the new network configuration with:</p>
 <pre><code class="language-bash">sudo netplan apply
 </code></pre>
 <p>Verify the static IP has been applied correctly:</p>
 <pre><code class="language-bash">ip addr show ens18
 </code></pre>
-<p>The output should show <code>172.16.1.10/24</code> assigned to the interface. You can also test connectivity with a quick ping:</p>
-<pre><code class="language-bash">ping -c 4 172.16.1.1
-</code></pre>
-<p>&nbsp;</p>
 <blockquote>
 <p><strong>[Image Placeholder 1]</strong> — Screenshot showing the output of <code>ip addr show</code> after the static IP has been successfully applied, with <code>172.16.1.10/24</code> visible on <code>ens18</code>.</p>
 </blockquote>
@@ -104,7 +84,7 @@ sudo apt upgrade -y
 <pre><code class="language-bash">sudo cp /etc/dhcp/dhcpd.conf /etc/dhcp/dhcpd.conf.backup
 </code></pre>
 <p>Now open the configuration file in a text editor:</p>
-<pre><code class="language-bash">sudo nano /etc/dhcp/dhcpd.conf
+<pre><code class="language-bash">sudo vi /etc/dhcp/dhcpd.conf
 </code></pre>
 <p>The file contains a large amount of commented-out example text. You can either clear the file entirely and replace it with the configuration below, or scroll through and find the relevant sections to edit. Clearing and replacing is easier and less error-prone for a fresh setup. Replace the entire contents with the following:</p>
 <pre><code class="language-conf"># Global DHCP server settings
@@ -128,13 +108,13 @@ subnet 172.16.1.0 netmask 255.255.255.0 {
   range 172.16.1.100 172.16.1.150;
 
   # The default gateway that clients should use
-  option routers 172.16.1.1;
+  option routers 172.16.1.2;
 
   # The subnet mask to send to clients
   option subnet-mask 255.255.255.0;
 
   # DNS servers for clients to use for name resolution
-  option domain-name-servers 8.8.8.8, 8.8.4.4;
+  option domain-name-servers 8.8.8.8;
 
   # Optional: domain name to assign to clients
   option domain-name "ddc1.local";
@@ -434,31 +414,6 @@ DHCPACK of 172.16.1.103 from 172.16.1.10
 </html># DHCP Server Setup Guide — Ubuntu Server (Core / Minimal Install)
 
 This guide walks through the complete process of installing, configuring, and verifying a DHCP server on Ubuntu Server using the `isc-dhcp-server` package. It is written for administrators who may be setting up a DHCP server for the first time, so every step is explained in full detail with the reasoning behind each action. A second server configured for redundancy is also covered, followed by a complete testing and verification section.
-
----
-
-## Table of Contents
-
-- [[Environment Overview](https://claude.ai/chat/55e4ada9-1436-4da6-b4ed-32cc29166640#environment-overview)](#environment-overview)
-- [[Part 1 — Primary DHCP Server (dhcp01-ddc1)](https://claude.ai/chat/55e4ada9-1436-4da6-b4ed-32cc29166640#part-1--primary-dhcp-server-dhcp01-ddc1)](#part-1--primary-dhcp-server-dhcp01-ddc1)
-  - [[Preparing the System](https://claude.ai/chat/55e4ada9-1436-4da6-b4ed-32cc29166640#preparing-the-system)](#preparing-the-system)
-  - [[Configuring a Static IP Address](https://claude.ai/chat/55e4ada9-1436-4da6-b4ed-32cc29166640#configuring-a-static-ip-address)](#configuring-a-static-ip-address)
-  - [[Installing the DHCP Server Package](https://claude.ai/chat/55e4ada9-1436-4da6-b4ed-32cc29166640#installing-the-dhcp-server-package)](#installing-the-dhcp-server-package)
-  - [[Editing the DHCP Configuration File](https://claude.ai/chat/55e4ada9-1436-4da6-b4ed-32cc29166640#editing-the-dhcp-configuration-file)](#editing-the-dhcp-configuration-file)
-  - [[Binding the DHCP Service to a Network Interface](https://claude.ai/chat/55e4ada9-1436-4da6-b4ed-32cc29166640#binding-the-dhcp-service-to-a-network-interface)](#binding-the-dhcp-service-to-a-network-interface)
-  - [[Enabling and Starting the DHCP Service](https://claude.ai/chat/55e4ada9-1436-4da6-b4ed-32cc29166640#enabling-and-starting-the-dhcp-service)](#enabling-and-starting-the-dhcp-service)
-  - [[Verifying the Service is Running](https://claude.ai/chat/55e4ada9-1436-4da6-b4ed-32cc29166640#verifying-the-service-is-running)](#verifying-the-service-is-running)
-- [[Part 2 — Secondary DHCP Server (dhcp02-ddc1)](https://claude.ai/chat/55e4ada9-1436-4da6-b4ed-32cc29166640#part-2--secondary-dhcp-server-dhcp02-ddc1)](#part-2--secondary-dhcp-server-dhcp02-ddc1)
-  - [[Steps That Are Identical to the Primary Server](https://claude.ai/chat/55e4ada9-1436-4da6-b4ed-32cc29166640#steps-that-are-identical-to-the-primary-server)](#steps-that-are-identical-to-the-primary-server)
-  - [[Steps That Must Be Different on the Secondary Server](https://claude.ai/chat/55e4ada9-1436-4da6-b4ed-32cc29166640#steps-that-must-be-different-on-the-secondary-server)](#steps-that-must-be-different-on-the-secondary-server)
-  - [[Configuring Failover on the Primary Server](https://claude.ai/chat/55e4ada9-1436-4da6-b4ed-32cc29166640#configuring-failover-on-the-primary-server)](#configuring-failover-on-the-primary-server)
-  - [[Configuring Failover on the Secondary Server](https://claude.ai/chat/55e4ada9-1436-4da6-b4ed-32cc29166640#configuring-failover-on-the-secondary-server)](#configuring-failover-on-the-secondary-server)
-  - [[Restarting Both Servers After Failover Configuration](https://claude.ai/chat/55e4ada9-1436-4da6-b4ed-32cc29166640#restarting-both-servers-after-failover-configuration)](#restarting-both-servers-after-failover-configuration)
-- [[Part 3 — Testing and Verification](https://claude.ai/chat/55e4ada9-1436-4da6-b4ed-32cc29166640#part-3--testing-and-verification)](#part-3--testing-and-verification)
-  - [[Verifying the Primary Server is Serving Leases](https://claude.ai/chat/55e4ada9-1436-4da6-b4ed-32cc29166640#verifying-the-primary-server-is-serving-leases)](#verifying-the-primary-server-is-serving-leases)
-  - [[Verifying the Correct IP Range is Being Assigned](https://claude.ai/chat/55e4ada9-1436-4da6-b4ed-32cc29166640#verifying-the-correct-ip-range-is-being-assigned)](#verifying-the-correct-ip-range-is-being-assigned)
-  - [[Testing Redundancy — Simulating Primary Server Failure](https://claude.ai/chat/55e4ada9-1436-4da6-b4ed-32cc29166640#testing-redundancy--simulating-primary-server-failure)](#testing-redundancy--simulating-primary-server-failure)
-  - [[Confirming a Client Receives an IP When the Primary is Offline](https://claude.ai/chat/55e4ada9-1436-4da6-b4ed-32cc29166640#confirming-a-client-receives-an-ip-when-the-primary-is-offline)](#confirming-a-client-receives-an-ip-when-the-primary-is-offline)
 
 ---
 
