@@ -21,7 +21,7 @@ Lease Time (Maximum) | 7200 seconds | 7200 seconds
 
 
 <blockquote>
-<p><strong>Note:</strong> The gateway <code>172.16.1.1</code> and DNS addresses above are examples. Substitute these with the correct values for your network. The addresses used for the DHCP scope (<code>172.16.1.100–150</code>) are the only addresses that will be automatically assigned to clients. The rest of the <code>172.16.1.0/24</code> range remains available for static assignments.</p>
+<p><strong>Note:</strong> The addresses used for the DHCP scope (<code>172.16.1.100–150</code>) are the only addresses that will be automatically assigned to clients. The rest of the <code>172.16.1.0/24</code> range remains available for static assignments.</p>
 </blockquote>
 <hr>
 <h2>Part 1 — Primary DHCP Server (dhcp01-ddc1)</h2>
