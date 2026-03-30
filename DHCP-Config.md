@@ -88,40 +88,27 @@ Lease Time (Maximum) | 7200 seconds | 7200 seconds
 </code></pre>
 <p>The file contains a large amount of commented-out example text. You can either clear the file entirely and replace it with the configuration below, or scroll through and find the relevant sections to edit. Clearing and replacing is easier and less error-prone for a fresh setup. Replace the entire contents with the following:</p>
 
-```# Global DHCP server settings```
-```# These apply to all subnets unless overridden at the subnet level```
+<code>
 
-```default-lease-time 600;```
-```max-lease-time 7200;```
+default-lease-time 600;
+max-lease-time 7200;
 
-```# This setting tells the DHCP server that it is the authoritative```
-```# server for the network. This means it will respond to clients```
-```# even if they request an address outside its known range.```
-```authoritative;```
 
-```# Log DHCP activity to the system log```
-```log-facility local7;```
+log-facility local7;
 
-```# Subnet declaration for the 172.16.1.0/24 network```
-```subnet 172.16.1.0 netmask 255.255.255.0 {```
+subnet 172.16.1.0 netmask 255.255.255.0 {
+  range 172.16.1.100 172.16.1.150;
 
-  ```# The range of IP addresses to assign to clients```
-  ```range 172.16.1.100 172.16.1.150;```
+  option routers 172.16.1.2;
 
-  ```# The default gateway that clients should use```
-  ```option routers 172.16.1.2;```
+  option subnet-mask 255.255.255.0;
 
-  ```# The subnet mask to send to clients```
-  ```option subnet-mask 255.255.255.0;```
+  option domain-name-servers 8.8.8.8;
 
-  ```# DNS servers for clients to use for name resolution```
-  ```option domain-name-servers 8.8.8.8;```
+  option domain-name "ddc1.local";
 
-  ```# Optional: domain name to assign to clients```
-  ```option domain-name "ddc1.local";```
-
-```}```
-
+}
+</code>
 <p>&nbsp;</p>
 <p>Here is a more detailed explanation of the key lines:</p>
 <ul>
