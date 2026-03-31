@@ -14,7 +14,7 @@
   </thead>
   <tbody>
     <tr>
-      <td>3.1</td>
+      <td>1</td>
       <td>Redundant AD - turn off DC1 or DC2, manage AD and login via W1+W2+MGMT1</td>
       <td></td>
       <td></td>
@@ -23,7 +23,7 @@
       <td>In Progress</td>
     </tr>
     <tr>
-      <td>3.2</td>
+      <td>2</td>
       <td>DHCP1 and DHCP2 redundant - ipconfig /release and /renew from W1</td>
       <td></td>
       <td></td>
@@ -32,7 +32,7 @@
       <td>In Progress</td>
     </tr>
     <tr>
-      <td>3.3</td>
+      <td>3</td>
       <td>MGMT2 Ansible controls entire domain except Windows WKS and FW</td>
       <td></td>
       <td></td>
@@ -41,7 +41,7 @@
       <td>In Progress</td>
     </tr>
     <tr>
-      <td>3.4</td>
+      <td>4</td>
       <td>Util provisioned with new app via MGMT2 and Ansible playbook</td>
       <td></td>
       <td></td>
@@ -50,7 +50,7 @@
       <td>In Progress</td>
     </tr>
     <tr>
-      <td>3.5</td>
+      <td>5</td>
       <td>All Windows systems and at least 1 Linux system joined to groupname.local domain</td>
       <td></td>
       <td></td>
@@ -59,7 +59,7 @@
       <td>In Progress</td>
     </tr>
     <tr>
-      <td>3.6</td>
+      <td>6</td>
       <td>AD security group linux-admins can sudo to root on Linux system</td>
       <td></td>
       <td></td>
@@ -68,7 +68,7 @@
       <td>In Progress</td>
     </tr>
     <tr>
-      <td>3.7</td>
+      <td>7</td>
       <td>Docker installed with wiki/app of choice (NOT WordPress)</td>
       <td></td>
       <td></td>
@@ -77,7 +77,7 @@
       <td>In Progress</td>
     </tr>
     <tr>
-      <td>3.8</td>
+      <td>8</td>
       <td>GPO - W1 and W2 can remote desktop between one another</td>
       <td></td>
       <td></td>
@@ -86,7 +86,7 @@
       <td>In Progress</td>
     </tr>
     <tr>
-      <td>3.9</td>
+      <td>9</td>
       <td>GPO - Corporate wallpaper applied to W1+W2+MGMT1</td>
       <td></td>
       <td></td>
@@ -95,7 +95,7 @@
       <td>In Progress</td>
     </tr>
     <tr>
-      <td>3.10</td>
+      <td>10</td>
       <td>GPO - W1 and W2 profiles and home directories moved to DFS share</td>
       <td></td>
       <td></td>
@@ -104,7 +104,7 @@
       <td>In Progress</td>
     </tr>
     <tr>
-      <td>3.11</td>
+      <td>11</td>
       <td>Ansible installs an apt-package</td>
       <td></td>
       <td></td>
@@ -113,7 +113,7 @@
       <td>In Progress</td>
     </tr>
     <tr>
-      <td>3.12</td>
+      <td>12</td>
       <td>Ansible installs a yum package</td>
       <td></td>
       <td></td>
@@ -122,7 +122,7 @@
       <td>In Progress</td>
     </tr>
     <tr>
-      <td>3.13</td>
+      <td>13</td>
       <td>Ansible adds a new Linux local user (SSH or password)</td>
       <td></td>
       <td></td>
@@ -131,7 +131,7 @@
       <td>In Progress</td>
     </tr>
     <tr>
-      <td>3.14</td>
+      <td>14</td>
       <td>Ansible adds a new Windows domain user</td>
       <td></td>
       <td></td>
