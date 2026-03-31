@@ -1,8 +1,7 @@
 <h2>Milestone 1</h2>
 <ul>
   <li><a href="/Sulaiman-Champ/SYS265-Final-Project/wiki/DHCP-Config">DHCP Config</a></li>
-  <li><a href="/Sulaiman-Champ/SYS265-Final-Project/wiki/Network-Setup">Network Setup</a></li>
-  <li><a href="/Sulaiman-Champ/SYS265-Final-Project/wiki/Network-Setup">Network Setup</a></li>
+  <li><a href="/Sulaiman-Champ/SYS265-Final-Project/wiki/Network-Setup">Formatting Prompt</a></li>
 </ul>
 
 <h2>Milestone 2</h2>
