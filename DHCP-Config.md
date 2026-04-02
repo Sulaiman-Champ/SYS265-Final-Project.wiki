@@ -316,7 +316,7 @@ sudo systemctl status isc-dhcp-server
 <p>Look for messages indicating the failover state has changed to <code>normal</code>. A message like <code>failover peer dhcp-failover: I move from startup to normal</code> confirms the two servers are communicating and the failover pair is healthy.</p>
 <p>&nbsp;</p>
 <blockquote>
-<p><strong>[Image Placeholder 4]</strong> — Screenshot showing the failover log output on the secondary server, with the state transitioning to <code>normal</code>.</p>
+<img width="878" height="323" alt="image" src="https://github.com/user-attachments/assets/a4b21b9c-dd0d-4c6b-a94f-82f902424a4a" />
 </blockquote>
 <p>&nbsp;</p>
 <hr>
@@ -369,9 +369,7 @@ DHCPACK of 172.16.1.103 from 172.16.1.10
 </code></pre>
 <p>This confirms the secondary has detected the failure and is now operating independently.</p>
 <p>&nbsp;</p>
-<blockquote>
-<img width="878" height="323" alt="image" src="https://github.com/user-attachments/assets/a4b21b9c-dd0d-4c6b-a94f-82f902424a4a" />
-</blockquote>
+
 <p>&nbsp;</p>
 <hr>
 <h3>Confirming a Client Receives an IP When the Primary is Offline</h3>
@@ -394,8 +392,6 @@ DHCPACK of 172.16.1.103 from 172.16.1.10
 <p>You should see the state transition from <code>recover</code> to <code>normal</code>, indicating the failover pair is healthy and both servers are working together again.</p>
 <hr>
 <img width="1107" height="374" alt="image" src="https://github.com/user-attachments/assets/f6a6d0bd-64f6-4582-b889-9405c62559a3" />
-<img width="1107" height="374" alt="image" src="https://github.com/user-attachments/assets/f6a6d0bd-64f6-4582-b889-9405c62559a3" />
-
 
 
 
