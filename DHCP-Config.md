@@ -67,7 +67,7 @@ Lease Time (Maximum) | 7200 seconds | 7200 seconds
 <pre><code class="language-bash">ip addr show ens18
 </code></pre>
 <blockquote>
-<p><strong>[Image Placeholder 1]</strong> — Screenshot showing the output of <code>ip addr show</code> after the static IP has been successfully applied, with <code>172.16.1.10/24</code> visible on <code>ens18</code>.</p>
+<img width="837" height="232" alt="image" src="https://github.com/user-attachments/assets/b044a939-3e7e-4ffe-9729-e9ad0b9043f1" />
 </blockquote>
 <p>&nbsp;</p>
 <hr>
