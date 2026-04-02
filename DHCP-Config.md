@@ -370,7 +370,7 @@ DHCPACK of 172.16.1.103 from 172.16.1.10
 <p>This confirms the secondary has detected the failure and is now operating independently.</p>
 <p>&nbsp;</p>
 <blockquote>
-<p><strong>[Image Placeholder 5]</strong> — Screenshot of the secondary server's journal showing the failover state change from <code>normal</code> to <code>partner-down</code> after the primary is stopped.</p>
+<img width="878" height="323" alt="image" src="https://github.com/user-attachments/assets/a4b21b9c-dd0d-4c6b-a94f-82f902424a4a" />
 </blockquote>
 <p>&nbsp;</p>
 <hr>
@@ -393,4 +393,9 @@ DHCPACK of 172.16.1.103 from 172.16.1.10
 </code></pre>
 <p>You should see the state transition from <code>recover</code> to <code>normal</code>, indicating the failover pair is healthy and both servers are working together again.</p>
 <hr>
+<img width="1107" height="374" alt="image" src="https://github.com/user-attachments/assets/f6a6d0bd-64f6-4582-b889-9405c62559a3" />
+<img width="1107" height="374" alt="image" src="https://github.com/user-attachments/assets/f6a6d0bd-64f6-4582-b889-9405c62559a3" />
+
+
+
 
