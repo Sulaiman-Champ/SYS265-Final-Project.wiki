@@ -123,7 +123,7 @@ subnet 172.16.1.0 netmask 255.255.255.0 {
 <p>Save the file with <code>Ctrl + O</code>, then <code>Enter</code>, then <code>Ctrl + X</code>.</p>
 <p>&nbsp;</p>
 <blockquote>
-<p><strong>[Image Placeholder 2]</strong> — Screenshot showing the completed <code>/etc/dhcp/dhcpd.conf</code> file as it appears in nano after being configured.</p>
+<img width="479" height="297" alt="image" src="https://github.com/user-attachments/assets/1a7d58d4-9965-4562-8994-168d66b8ce3b" />
 </blockquote>
 <p>&nbsp;</p>
 <hr>
@@ -162,7 +162,7 @@ subnet 172.16.1.0 netmask 255.255.255.0 {
 <p>Look for the line that reads <code>Active: active (running)</code>. If it shows <code>failed</code> instead, there is a configuration error that must be resolved.</p>
 <p>&nbsp;</p>
 <blockquote>
-<p><strong>[Image Placeholder 3]</strong> — Screenshot showing <code>systemctl status isc-dhcp-server</code> output with the service in <code>active (running)</code> state.</p>
+<img width="1051" height="403" alt="image" src="https://github.com/user-attachments/assets/dc5ec7a1-d544-4758-8600-2abe4421d328" />
 </blockquote>
 <p>&nbsp;</p>
 <p>If the status shows a failure, view the detailed logs to find out exactly what went wrong:</p>
@@ -200,7 +200,7 @@ subnet 172.16.1.0 netmask 255.255.255.0 {
 <h3>Steps That Must Be Different on the Secondary Server</h3>
 <p>There are two important differences for the secondary server:</p>
 <p><strong>1. The static IP address must be different.</strong></p>
-<p>The secondary server has its own identity on the network and must not share an IP address with the primary. Configure the static IP on <code>dhcp02-ddc1</code> as <code>172.16.1.11/24</code> in its netplan file. Follow the same steps from the <a href="https://claude.ai/chat/55e4ada9-1436-4da6-b4ed-32cc29166640#configuring-a-static-ip-address">Configuring a Static IP Address</a> section, substituting <code>172.16.1.11</code> wherever <code>172.16.1.10</code> appears.</p>
+<p>The secondary server has its own identity on the network and must not share an IP address with the primary. Configure the static IP on <code>dhcp02-ddc1</code> as <code>172.16.1.11/24</code> in its netplan file. Follow the same steps from the Configuring a Static IP Address</a> section, substituting <code>172.16.1.11</code> wherever <code>172.16.1.10</code> appears.</p>
 <p><strong>2. The <code>dhcpd.conf</code> file must include different failover settings.</strong></p>
 <p>This is the most significant difference. The failover configuration tells each server its own role (primary or secondary), the IP address of its peer, and how to behave when the peer becomes unreachable. This is explained fully in the following sections.</p>
 <hr>
