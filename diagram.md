@@ -1,4 +1,5 @@
 <img width="1319" height="1409" alt="image" src="https://github.com/user-attachments/assets/e3366e7f-4d55-49c9-8ef6-e14fca05d084" />
+<img width="1439" height="1281" alt="image" src="https://github.com/user-attachments/assets/05d67a9c-7aeb-46bc-8de0-8689c4e3aece" />
 
 
 @startuml Network_Diagram
