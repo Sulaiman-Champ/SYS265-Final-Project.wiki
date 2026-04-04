@@ -12,8 +12,6 @@
 - [Phase 2 — Promote DC01-DDC1 (first DC / forest root)](#phase-2--promote-dc01-first-dc--forest-root)
 - [Phase 3 — Promote DC02-DDC1 (additional DC)](#phase-3--promote-dc02-additional-dc)
 - [Phase 4 — Verify replication](#phase-4--verify-replication)
-- [Phase 5 — AD Sites and Services](#phase-5--ad-sites-and-services)
-- [Phase 6 — FSMO role distribution](#phase-6--fsmo-role-distribution)
 - [Phase 7 — Read-Only DC (optional)](#phase-7--read-only-dc-optional)
 - [Phase 8 — DNS redundancy](#phase-8--dns-redundancy)
 - [Troubleshooting — Static IP on Server Core](#troubleshooting--static-ip-on-server-core)
@@ -147,47 +145,6 @@ dcdiag /test:replications /v
 No errors in `dcdiag` = healthy replication.
  
 ---
- 
-## Phase 5 — AD Sites and Services
- 
-Required if DC01-DDC1 and DC02-DDC1 are in **different physical locations**. Defines replication scheduling over WAN links.
- 
-```powershell
-# Create sites
-New-ADReplicationSite -Name "Site-A"
-New-ADReplicationSite -Name "Site-B"
- 
-# Associate subnets with sites
-New-ADReplicationSubnet -Name "172.16.1.0/24" -Site "Site-A"
-New-ADReplicationSubnet -Name "10.10.1.0/24"  -Site "Site-B"
- 
-# Create a site link
-New-ADReplicationSiteLink `
-  -Name "SiteA-SiteB" `
-  -SitesIncluded "Site-A","Site-B" `
-  -Cost 100 `
-  -ReplicationFrequencyInMinutes 15 `
-  -InterSiteTransportProtocol IP
- 
-# Move DCs into their sites
-Move-ADDirectoryServer -Identity "DC01-DDC1" -Site "Site-A"
-Move-ADDirectoryServer -Identity "DC02-DDC1" -Site "Site-B"
-```
- 
----
- 
-## Phase 6 — FSMO role distribution
- 
-By default all five FSMO roles land on DC01-DDC1. Distributing them improves load balance. Keep Schema Master and Domain Naming Master on a DC that is always online.
- 
-```powershell
-# Move RID Master and Infrastructure Master to DC02-DDC1
-Move-ADDirectoryServerOperationMasterRole -Identity "DC02-DDC1" `
-  -OperationMasterRole RIDMaster, InfrastructureMaster
- 
-# Verify placement
-netdom query fsmo
-```
  
 ---
  
