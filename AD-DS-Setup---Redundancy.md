@@ -12,8 +12,8 @@
 - [Phase 2 — Promote DC01-DDC1 (first DC / forest root)](#phase-2--promote-dc01-first-dc--forest-root)
 - [Phase 3 — Promote DC02-DDC1 (additional DC)](#phase-3--promote-dc02-additional-dc)
 - [Phase 4 — Verify replication](#phase-4--verify-replication)
-- [Phase 7 — Read-Only DC (optional)](#phase-7--read-only-dc-optional)
-- [Phase 8 — DNS redundancy](#phase-8--dns-redundancy)
+- [Phase 5 — Read-Only DC (optional)](#phase-5--read-only-dc-optional)
+- [Phase 6 — DNS redundancy](#phase-6--dns-redundancy)
 - [Troubleshooting — Static IP on Server Core](#troubleshooting--static-ip-on-server-core)
 - [Health monitoring commands](#health-monitoring-commands)
 - [Redundancy Testing and Validation](#redundancy-testing-and-validation)
@@ -148,7 +148,7 @@ No errors in `dcdiag` = healthy replication.
  
 ---
  
-## Phase 7 — Read-Only DC (optional)
+## Phase 5 — Read-Only DC (optional)
  
 For branch offices or DMZ environments. Replicates AD data but cannot be written to.
  
@@ -165,7 +165,7 @@ Install-ADDSDomainController `
  
 ---
  
-## Phase 8 — DNS redundancy
+## Phase 6 — DNS redundancy
  
 AD-integrated DNS zones replicate automatically with AD, so DC02-DDC1 has DNS after promotion. Verify both DCs host the same zones:
  
