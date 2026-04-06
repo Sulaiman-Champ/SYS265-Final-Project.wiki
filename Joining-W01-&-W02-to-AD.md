@@ -1,11 +1,3 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>Domain Join - W01 and W02</title>
-</head>
-<body>
-
 <h1>Joining W01 and W02 to the degenerates.local Domain</h1>
 
 <h2>Overview</h2>
@@ -181,6 +173,3 @@
   <strong>degenerates.local</strong> domain and are visible in Active Directory on both DC01 and DC02,
   confirming that AD replication between the two domain controllers is also functioning correctly.
 </p>
-
-</body>
-</html>
