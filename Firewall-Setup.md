@@ -86,7 +86,7 @@ em1   00:0c:29:aa:bb:02  (up)
 <p>When asked for the upstream gateway for the LAN interface, press <code>Enter</code> to leave it blank. LAN interfaces do not use a gateway — that is only configured on the WAN interface.</p>
 <p>When asked whether to configure the IPv6 address using DHCP6, type <code>n</code> and press <code>Enter</code>. When asked to enter the IPv6 address, press <code>Enter</code> to leave it blank.</p>
 <p>When asked whether to enable the DHCP server on this interface, type <code>n</code>
-<blockquote>
+
 <p>When asked whether to revert to HTTP for the web interface, type <code>n</code> and press <code>Enter</code> to keep HTTPS.</p>
 <p>pfSense will confirm the LAN IP address has been set and display the web interface URL:</p>
 <pre><code>The IPv4 LAN address has been set to 172.16.1.2/24
