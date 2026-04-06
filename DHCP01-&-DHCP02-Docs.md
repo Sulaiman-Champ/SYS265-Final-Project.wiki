@@ -15,7 +15,7 @@ Static IP Address | 172.16.1.10 | 172.16.1.11
 Subnet | 172.16.1.0/24 | 172.16.1.0/24
 DHCP Scope (Range) | 172.16.1.100 – 172.16.1.150 | 172.16.1.100 – 172.16.1.150
 Default Gateway | 172.16.1.2 | 172.16.1.2
-DNS Server(s) | 8.8.8.8 | 8.8.8.8
+DNS Server(s) | 172.16.1.12, 172.16.1.13 | 172.16.1.12, 172.16.1.13
 Lease Time (Default) | 600 seconds | 600 seconds
 Lease Time (Maximum) | 7200 seconds | 7200 seconds
 
