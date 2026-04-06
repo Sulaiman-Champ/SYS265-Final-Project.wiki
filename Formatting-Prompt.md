@@ -17,3 +17,5 @@ Code blocks must not contain any comments inside them. Only commands or configur
 The guide may include no more than 5 images, and space must be left for those images where appropriate.
 
 Avoid unnecessary formatting such as collapsible sections or HTML elements that may not render consistently in GitHub Wikis.
+
+Do not create a table of contents or any link that contains the words 'Claude.'
