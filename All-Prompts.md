@@ -1,5 +1,7 @@
-# This page will be used for citation. Prompts were optimized with the use of ChatGPT, and pages were created with Claude
+## This page will be used for citation. 
+### Prompts were optimized with the use of ChatGPT, and pages were created with Claude
 
+DHCP Page: 
 <code>
 Create a step-by-step technical guide in Markdown for setting up a DHCP server on Ubuntu Server (minimal / core installation). The instructions must be extremely detailed and written for someone who may not already know the steps.
 Environment requirements
@@ -48,5 +50,4 @@ Style requirements
 * Avoid vague instructions (everything must be explicit)
 * Do not skip steps
 * Use accurate command examples that work on Ubuntu Server
-
 </code>
