@@ -276,7 +276,6 @@ Example: <code>https://your-internal-wiki/scripts/create-deployer-keypair.sh</co
 <p>You should see two new files: <code>id_ed25519</code> (the private key) and <code>id_ed25519.pub</code> (the public key). The private key file must be readable only by its owner — permissions should be <code>-rw-------</code> (600).</p>
 <p>&nbsp;</p>
 <blockquote>
-<p><strong>[Image Placeholder 3]</strong> — Screenshot showing the output of <code>ls -la /home/deployer/.ssh/</code> with the keypair files present and correct permissions visible.</p>
 </blockquote>
 <p>&nbsp;</p>
 <hr>
@@ -412,7 +411,6 @@ become_ask_pass = false
 </code></pre>
 <p>&nbsp;</p>
 <blockquote>
-<p><strong>[Image Placeholder 5]</strong> — Screenshot showing the terminal output of <code>ansible all -m ping</code> with all hosts returning <code>SUCCESS</code> and <code>"ping": "pong"</code>.</p>
 </blockquote>
 <p>&nbsp;</p>
 <hr>
