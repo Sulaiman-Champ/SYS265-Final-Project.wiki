@@ -11,9 +11,14 @@
   <li><a href="/Sulaiman-Champ/SYS265-Final-Project/wiki/DNS-Config">DNS Config</a></li>
   <li><a href="/Sulaiman-Champ/SYS265-Final-Project/wiki/DHCP01-&-DHCP02-Docs">DHCP Config</a></li>
   <li><a href="/Sulaiman-Champ/SYS265-Final-Project/wiki/MGMT02">MGMT02 Config</a></li>
-
-
 </ul>
+<h2>Final</h2>
+<ul>
+  <li><a href="/Sulaiman-Champ/SYS265-Final-Project/wiki/Util-Config">Util Config</a></li>
+  <li><a href="/Sulaiman-Champ/SYS265-Final-Project/wiki/DFS1-&-DFS2-Config">File Server Config</a></li>
+  <li><a href="/Sulaiman-Champ/SYS265-Final-Project/wiki/Docker">Docker Config</a></li>
+</ul>
+
 
 <h2>General</h2>
 <ul>
