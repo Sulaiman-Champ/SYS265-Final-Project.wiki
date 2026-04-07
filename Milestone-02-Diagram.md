@@ -1,4 +1,4 @@
-<img width="1439" height="1281" alt="image" src="https://github.com/user-attachments/assets/05d67a9c-7aeb-46bc-8de0-8689c4e3aece" />
+<img width="1431" height="1281" alt="image" src="https://github.com/user-attachments/assets/4c2d7849-05b7-47ca-93db-3fd11eb79be0" />
 
 @startuml
 skinparam backgroundColor #FEFEFE
@@ -45,7 +45,7 @@ package "Distributed File System\nUser profiles & desktop data" as dfs_group #FF
 
 package "Infrastructure Servers" as infra_group #F3E5F5 {
   node "Docker\nUbuntu · 172.16.1.5\nDockerized CMS" as DOCKER
-  node "Util\nRockyOS · 172.16.1.15\nDomain joined" as UTIL
+  node "Util\nUbuntu · 172.16.1.15\nDomain joined" as UTIL
 }
 
 package "Management Systems" as mgmt_group #EFEBE9 {
