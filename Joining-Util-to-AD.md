@@ -13,11 +13,11 @@
 
 <h3>Step 1 - Verify DNS Resolution</h3>
 
-<p>Before attempting to join the domain, verified that the workstation could resolve <code>degenerates.local</code> by running:</p>
+<p>Before attempting to join the domain, verified that the system was using the domain controllers as its DNS servers.</p>
 
 <pre><code>resolvectl status</code></pre>
 
-<p>Confirmed DNS servers were set to domain controllers:</p>
+<p>Confirmed the following:</p>
 <ul>
   <li>Interface: <code>ens18</code></li>
   <li>DNS Servers: <code>172.16.1.12</code> and <code>172.16.1.13</code></li>
@@ -26,11 +26,11 @@
 
 <h3>Step 2 - Verify Netplan Configuration Persistence</h3>
 
-<p>Confirmed DNS settings persisted in Netplan configuration:</p>
+<p>Confirmed that the DNS configuration was also written in the Netplan YAML file so it would persist after reboot.</p>
 
 <pre><code>cat /etc/netplan/50-cloud-init.yaml</code></pre>
 
-<p>Netplan YAML confirmed correct DNS servers and search domain:</p>
+<p>The relevant section was:</p>
 
 <pre><code>nameservers:
   addresses: [172.16.1.12, 172.16.1.13]
@@ -38,11 +38,15 @@
 
 <h3>Step 3 - Test Domain Name Resolution</h3>
 
+<p>Tested DNS name resolution for the domain.</p>
+
 <pre><code>nslookup degenerates.local</code></pre>
 
-<p>Returned both domain controller IP addresses, confirming DNS resolution worked correctly.</p>
+<p>The command returned both domain controller IP addresses, confirming DNS resolution was working correctly.</p>
 
 <h3>Step 4 - Verify Time Synchronization</h3>
+
+<p>Verified that the system clock was synchronized, since Kerberos authentication depends on correct time.</p>
 
 <pre><code>timedatectl</code></pre>
 
@@ -54,12 +58,21 @@
 
 <h3>Step 5 - Confirm Operating System</h3>
 
+<p>Originally expected Util to be Rocky Linux, but after checking the OS it was confirmed to be Ubuntu 24.04.2 LTS.</p>
+
 <pre><code>cat /etc/os-release
 hostname</code></pre>
 
-<p>System identified as Ubuntu 24.04.2 LTS (not Rocky Linux as initially expected).</p>
+<h3>Step 6 - Install Required Packages</h3>
 
-<h3>Step 6 - Discover Active Directory Domain</h3>
+<p>Installed the packages required for Ubuntu to discover and join the Active Directory domain.</p>
+
+<pre><code>sudo apt update
+sudo apt install -y realmd sssd sssd-tools libnss-sss libpam-sss adcli samba-common-bin oddjob oddjob-mkhomedir packagekit</code></pre>
+
+<h3>Step 7 - Discover Active Directory Domain</h3>
+
+<p>After confirming DNS, time, and required packages, tested domain discovery.</p>
 
 <pre><code>realm discover degenerates.local</code></pre>
 
@@ -70,41 +83,49 @@ hostname</code></pre>
   <li>Client software: <code>sssd</code></li>
 </ul>
 
-<h3>Step 7 - Join Domain</h3>
+<h3>Step 8 - Join Domain</h3>
+
+<p>Joined the system to the domain using the Administrator account.</p>
 
 <pre><code>sudo realm join degenerates.local -U Administrator</code></pre>
 
-<p>Entered domain Administrator password when prompted. Command completed successfully.</p>
+<p>Entered the domain Administrator password when prompted. The command completed successfully.</p>
 
-<h3>Step 8 - Verify Domain Membership</h3>
+<h3>Step 9 - Verify Domain Membership</h3>
+
+<p>Verified that the machine was successfully joined to the domain.</p>
 
 <pre><code>realm list</code></pre>
 
-<p>Confirmed successful membership:</p>
+<p>Confirmed the following:</p>
 <ul>
   <li><code>type: kerberos-member</code></li>
   <li><code>configured: kerberos-member</code></li>
   <li><code>login-policy: allow-realm-logins</code></li>
 </ul>
 
-<h3>Step 9 - Verify Domain User Resolution</h3>
+<h3>Step 10 - Verify Domain User Resolution</h3>
+
+<p>Confirmed that the machine could resolve a domain account from Active Directory.</p>
 
 <pre><code>id Administrator@degenerates.local</code></pre>
 
-<p>Successfully returned domain Administrator account details including UID, GID, and group memberships (Domain Users, Domain Admins).</p>
+<p>The command returned the domain Administrator account details, including UID, GID, and group memberships such as Domain Users and Domain Admins.</p>
 
 <h3>Result</h3>
 
-<p>Util (172.16.1.15) was successfully joined to <code>degenerates.local</code> Active Directory domain. DNS resolution, time synchronization, domain discovery, domain join, and post-join validation all completed successfully. The system is fully functional as a domain member.</p>
+<p>Util (172.16.1.15) was successfully joined to the <code>degenerates.local</code> Active Directory domain. DNS resolution, time synchronization, package installation, domain discovery, domain join, and post-join validation all completed successfully.</p>
 
 <h3>Working Commands Summary</h3>
 
 <pre><code>resolvectl status
-cat /etc/netplan/50-cloud-init.yaml  
+cat /etc/netplan/50-cloud-init.yaml
 nslookup degenerates.local
 timedatectl
 cat /etc/os-release
 hostname
+sudo apt update
+sudo apt install -y realmd sssd sssd-tools libnss-sss libpam-sss adcli samba-common-bin oddjob oddjob-mkhomedir packagekit
 realm discover degenerates.local
 sudo realm join degenerates.local -U Administrator
 realm list
