@@ -9,7 +9,7 @@
 
 <h2>Milestone 2</h2>
 <ul>
-  <li><a href="/Sulaiman-Champ/SYS265-Final-Project/wiki/Diagram">Diagram</a></li>
+  <li><a href="/Sulaiman-Champ/SYS265-Final-Project/wiki/Diagram">Milestone 02 Diagram</a></li>
   <li><a href="/Sulaiman-Champ/SYS265-Final-Project/wiki/DNS-Config">DNS Config</a></li>
   <li><a href="/Sulaiman-Champ/SYS265-Final-Project/wiki/DHCP01-&-DHCP02-Docs">DHCP Config</a></li>
   <li><a href="/Sulaiman-Champ/SYS265-Final-Project/wiki/MGMT02">MGMT02 Config</a></li>
