@@ -2,36 +2,7 @@
  
 > Windows Server 2019 Core — CLI only, no GUI.  
 > Domain: `degenerates.local` | DC01-DDC1 (`172.16.1.12`) + DC02-DDC1 (`172.16.1.13`) — redundant AD DS and DNS.
- 
----
- 
-## Table of Contents
- 
-- [Prerequisites](#prerequisites)
-- [Phase 1 — Prepare all servers](#phase-1--prepare-all-servers)
-- [Phase 2 — Promote DC01-DDC1 (first DC / forest root)](#phase-2--promote-dc01-first-dc--forest-root)
-- [Phase 3 — Promote DC02-DDC1 (additional DC)](#phase-3--promote-dc02-additional-dc)
-- [Phase 4 — Verify replication](#phase-4--verify-replication)
-- [Phase 5 — Read-Only DC (optional)](#phase-5--read-only-dc-optional)
-- [Phase 6 — DNS redundancy](#phase-6--dns-redundancy)
-- [Troubleshooting — Static IP on Server Core](#troubleshooting--static-ip-on-server-core)
-- [Health monitoring commands](#health-monitoring-commands)
-- [Redundancy Testing and Validation](#redundancy-testing-and-validation)
- 
----
- 
-## Prerequisites
- 
-- Two or more Windows Server 2019 Core installs (Core or minimal GUI) with static IPs
-- All servers on the same network with name resolution between them
-- NTP configured — Kerberos breaks if clock skew exceeds 5 minutes
-- Confirm you are logged in as **domain administrator** (not local admin) after first promotion:
- 
-```powershell
-whoami
-# Should return: degenerates\administrator  — NOT .\administrator
-```
- 
+  
 ---
  
 ## Phase 1 — Prepare all servers
@@ -146,26 +117,8 @@ No errors in `dcdiag` = healthy replication.
  
 ---
  
----
  
-## Phase 5 — Read-Only DC (optional)
- 
-For branch offices or DMZ environments. Replicates AD data but cannot be written to.
- 
-```powershell
-Install-ADDSDomainController `
-  -DomainName "degenerates.local" `
-  -ReadOnlyReplica:$true `
-  -SiteName "Site-B" `
-  -InstallDns:$true `
-  -Credential (Get-Credential DEGENERATES\Administrator) `
-  -SafeModeAdministratorPassword (ConvertTo-SecureString "YourDSRMPassword!" -AsPlainText -Force) `
-  -Force:$true
-```
- 
----
- 
-## Phase 6 — DNS redundancy
+## Phase 5 — DNS redundancy
  
 AD-integrated DNS zones replicate automatically with AD, so DC02-DDC1 has DNS after promotion. Verify both DCs host the same zones:
  
@@ -372,31 +325,6 @@ nslookup -type=SRV _ldap._tcp.degenerates.local 172.16.1.13
 # Both should return the same SRV records pointing to both DCs
 ```
  
-### 6. FSMO role seizure test (disaster recovery)
- 
-If DC01-DDC1 is unrecoverably lost and holds FSMO roles, seize them from DC02-DDC1:
- 
-```powershell
-# Only run this if DC01-DDC1 is permanently offline — cannot be undone safely
-netdom query fsmo
- 
-# Seize all roles to DC02-DDC1
-ntdsutil
-# At the ntdsutil prompt:
-#   roles
-#   connections
-#   connect to server DC02-DDC1
-#   quit
-#   seize schema master
-#   seize naming master
-#   seize pdc
-#   seize rid master
-#   seize infrastructure master
-#   quit
-#   quit
-```
- 
-> **Warning:** Only seize FSMO roles if the original role holder is permanently gone. If DC01-DDC1 comes back online after a seizure, you will have a USN rollback conflict. Transfer roles gracefully whenever possible.
  
 ### 7. Expected passing results summary
  
