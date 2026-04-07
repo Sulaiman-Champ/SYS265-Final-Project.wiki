@@ -1,15 +1,15 @@
 <h2>Milestone 1</h2>
 <ul>
-  <li><a href="/Sulaiman-Champ/SYS265-Final-Project/wiki/Diagram">Diagram</a></li>
+  <li><a href="/Sulaiman-Champ/SYS265-Final-Project/wiki/Milestone-01-Diagram">Milestone 01 Diagram</a></li>
   <li><a href="/Sulaiman-Champ/SYS265-Final-Project/wiki/Firewall-Setup">Firewall Setup</a></li>
   <li><a href="/Sulaiman-Champ/SYS265-Final-Project/wiki/AD-DS-Setup---Redundancy">AD DS Setup Redundancy</a></li>
   <li><a href="/Sulaiman-Champ/SYS265-Final-Project/wiki/Joining-W01-&-W02-to-AD">Joining W01 & W02 to AD</a></li>
   <li><a href="/Sulaiman-Champ/SYS265-Final-Project/wiki/Milestone-One-video">Milestone One Video</a></li>
-  <li><a href="/Sulaiman-Champ/SYS265-Final-Project/wiki/Diagram-2">Diagram-2</a></li>
 </ul>
 
 <h2>Milestone 2</h2>
 <ul>
+  <li><a href="/Sulaiman-Champ/SYS265-Final-Project/wiki/Diagram">Diagram</a></li>
   <li><a href="/Sulaiman-Champ/SYS265-Final-Project/wiki/DNS-Config">DNS Config</a></li>
   <li><a href="/Sulaiman-Champ/SYS265-Final-Project/wiki/DHCP01-&-DHCP02-Docs">DHCP Config</a></li>
   <li><a href="/Sulaiman-Champ/SYS265-Final-Project/wiki/MGMT02">MGMT02 Config</a></li>
