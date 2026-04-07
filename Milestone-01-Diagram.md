@@ -1,4 +1,4 @@
-<img width="870" height="880" alt="image" src="https://github.com/user-attachments/assets/c81bb891-bed2-49dc-a308-038bbd155850" />
+<img width="870" height="880" alt="image" src="https://github.com/user-attachments/assets/d232130d-b35e-4f46-a356-e4e9cd81134a" />
 
 @startuml Network_Diagram
 !define ICON_COLOR #4a90d9
