@@ -1,5 +1,3 @@
-<img width="870" height="880" alt="image" src="https://github.com/user-attachments/assets/d232130d-b35e-4f46-a356-e4e9cd81134a" />
-
 @startuml Network_Diagram
 !define ICON_COLOR #4a90d9
 skinparam backgroundColor #FEFEFE
@@ -44,7 +42,7 @@ rectangle "ddc1-LAN — 172.16.1.0/24" as LAN #F5F5F5 {
 
   rectangle "Client Subnet — 172.16.1.100 – 150\nDomain joined · DHCP assigned" as client_group #E0F7FA {
     node "W1\nWindows 11 Pro\n172.16.1.124" as W1
-    node "W2\nWindows 11 Pro\n172.16.1.126" as W2
+    node "W2\nWindows 11 Pro\n172.16.1.128" as W2
   }
 }
 
