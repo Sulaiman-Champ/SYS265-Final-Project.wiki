@@ -1,3 +1,5 @@
+<img width="870" height="880" alt="image" src="https://github.com/user-attachments/assets/c7c3ebfd-7368-4b11-8a98-36b8f7fbb286" />
+
 @startuml Network_Diagram
 !define ICON_COLOR #4a90d9
 skinparam backgroundColor #FEFEFE
