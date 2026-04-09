@@ -1,4 +1,4 @@
-<img width="1431" height="1294" alt="image" src="https://github.com/user-attachments/assets/6def3c87-fb89-46f0-9aa2-5dff3b7b0527" />
+<img width="1431" height="1294" alt="image" src="https://github.com/user-attachments/assets/e51f5e49-f71b-4ed5-8daf-4ec11cab28ad" />
 
 @startuml
 skinparam backgroundColor #FEFEFE
