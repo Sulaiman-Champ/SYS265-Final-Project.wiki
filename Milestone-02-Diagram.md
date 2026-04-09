@@ -1,4 +1,4 @@
-<img width="1431" height="1281" alt="image" src="https://github.com/user-attachments/assets/4c2d7849-05b7-47ca-93db-3fd11eb79be0" />
+<img width="1431" height="1281" alt="image" src="https://github.com/user-attachments/assets/d54b050c-41c4-45ad-bf88-0db6431c34b5" />
 
 @startuml
 skinparam backgroundColor #FEFEFE
@@ -55,7 +55,7 @@ package "Management Systems" as mgmt_group #EFEBE9 {
 
 package "Client Subnet 172.16.1.100-150\nDomain joined · DHCP assigned" as client_group #E0F7FA {
   node "W1\nWindows 11 Pro\n172.16.1.124" as W1
-  node "W2\nWindows 11 Pro\n172.16.1.126" as W2
+  node "W2\nWindows 11 Pro\n172.16.1.128" as W2
 }
 
 WAN -[#E65100,thickness=3]- FW1 : "WAN uplink"
