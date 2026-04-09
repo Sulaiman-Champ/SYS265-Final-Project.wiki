@@ -1,4 +1,4 @@
-<img width="1431" height="1281" alt="image" src="https://github.com/user-attachments/assets/d54b050c-41c4-45ad-bf88-0db6431c34b5" />
+<img width="1431" height="1294" alt="image" src="https://github.com/user-attachments/assets/6def3c87-fb89-46f0-9aa2-5dff3b7b0527" />
 
 @startuml
 skinparam backgroundColor #FEFEFE
@@ -39,8 +39,8 @@ package "DHCP Services\nRedundant · Managed via Ansible" as dhcp_group #E8F5E9 
 }
 
 package "Distributed File System\nUser profiles & desktop data" as dfs_group #FFF3E0 {
-  node "DFS1\nWin Server 2019 Core" as DFS1
-  node "DFS2\nWin Server 2019 Core" as DFS2
+  node "DFS1\nWin Server 2022\n172.16.1.123" as DFS1
+  node "DFS2\nWin Server 2022\n172.16.1.122" as DFS2
 }
 
 package "Infrastructure Servers" as infra_group #F3E5F5 {
@@ -50,7 +50,7 @@ package "Infrastructure Servers" as infra_group #F3E5F5 {
 
 package "Management Systems" as mgmt_group #EFEBE9 {
   node "MGMT1\nWin Server 2022\n172.16.1.14" as MGMT1
-  node "MGMT2\nUbuntu · Static IP\nAnsible / Network Mgmt" as MGMT2
+  node "MGMT2\nUbuntu · 172.16.1.20\nAnsible / Network Mgmt" as MGMT2
 }
 
 package "Client Subnet 172.16.1.100-150\nDomain joined · DHCP assigned" as client_group #E0F7FA {
