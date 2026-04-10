@@ -1,0 +1,142 @@
+<h2>Final Version Requirements</h2>
+<table border="1" cellpadding="6" cellspacing="0">
+  <thead>
+    <tr>
+      <th>Req #</th>
+      <th>Description</th>
+      <th>Deployed By</th>
+      <th>Documentation</th>
+      <th>Test Procedure</th>
+      <th>Test Video</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>Redundant AD - turn off DC1 or DC2, manage AD and login via W1+W2+MGMT1</td>
+      <td></td>
+      <td></td>
+      <td>Shut down DC1/DC2 one at a time, verify login still works</td>
+      <td></td>
+      <td>In Progress</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>DHCP1 and DHCP2 redundant - ipconfig /release and /renew from W1</td>
+      <td></td>
+      <td></td>
+      <td>Turn off DHCP1 or 2, run release/renew on W1</td>
+      <td></td>
+      <td>In Progress</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>MGMT2 Ansible controls entire domain except Windows WKS and FW</td>
+      <td></td>
+      <td></td>
+      <td>Run interactive commands against all Linux nodes</td>
+      <td></td>
+      <td>In Progress</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>Util provisioned with new app via MGMT2 and Ansible playbook</td>
+      <td></td>
+      <td></td>
+      <td>Run playbook, verify app installed on Util</td>
+      <td></td>
+      <td>In Progress</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>All Windows systems and at least 1 Linux system joined to groupname.local domain</td>
+      <td></td>
+      <td></td>
+      <td>Run Get-ADComputer -Filter * on DC1</td>
+      <td></td>
+      <td>In Progress</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>AD security group linux-admins can sudo to root on Linux system</td>
+      <td>Sulaiman</td>
+      <td><a href="https://github.com/Sulaiman-Champ/SYS265-Final-Project/wiki/Creating-an-AD-security-group-called-linux%E2%80%90admins">linux-admins Documentation</a></td>
+      <td>Login as linux-admins member, run sudo su</td>
+      <td></td>
+      <td>Complete</td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td>Docker installed with wiki/app of choice (NOT WordPress)</td>
+      <td></td>
+      <td></td>
+      <td>Browse to Docker app in browser</td>
+      <td></td>
+      <td>In Progress</td>
+    </tr>
+    <tr>
+      <td>8</td>
+      <td>GPO - W1 and W2 can remote desktop between one another</td>
+      <td></td>
+      <td></td>
+      <td>RDP from W1 to W2 and vice versa</td>
+      <td></td>
+      <td>In Progress</td>
+    </tr>
+    <tr>
+      <td>9</td>
+      <td>GPO - Corporate wallpaper applied to W1+W2+MGMT1</td>
+      <td></td>
+      <td></td>
+      <td>Login and verify wallpaper on each machine</td>
+      <td></td>
+      <td>In Progress</td>
+    </tr>
+    <tr>
+      <td>10</td>
+      <td>GPO - W1 and W2 profiles and home directories moved to DFS share</td>
+      <td></td>
+      <td></td>
+      <td>Login as domain user, verify profile stored on DFS</td>
+      <td></td>
+      <td>In Progress</td>
+    </tr>
+    <tr>
+      <td>11</td>
+      <td>Ansible installs an apt-package</td>
+      <td></td>
+      <td></td>
+      <td>Run playbook, verify package installed on Ubuntu system</td>
+      <td></td>
+      <td>In Progress</td>
+    </tr>
+    <tr>
+      <td>12</td>
+      <td>Ansible installs a yum package</td>
+      <td></td>
+      <td></td>
+      <td>Run playbook, verify package installed on RockyOS system</td>
+      <td></td>
+      <td>In Progress</td>
+    </tr>
+    <tr>
+      <td>13</td>
+      <td>Ansible adds a new Linux local user (SSH or password)</td>
+      <td></td>
+      <td></td>
+      <td>Run playbook, SSH into system as new user</td>
+      <td></td>
+      <td>In Progress</td>
+    </tr>
+    <tr>
+      <td>14</td>
+      <td>Ansible adds a new Windows domain user</td>
+      <td></td>
+      <td></td>
+      <td>Run playbook, verify user in AD with Get-ADUser</td>
+      <td></td>
+      <td>In Progress</td>
+    </tr>
+  </tbody>
+</table>
