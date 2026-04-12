@@ -130,3 +130,5 @@ realm discover degenerates.local
 sudo realm join degenerates.local -U Administrator
 realm list
 id Administrator@degenerates.local</code></pre>
+
+<img width="1735" height="508" alt="{722D4B9E-D9C5-4C14-B635-55A93125BC8F}" src="https://github.com/user-attachments/assets/42141096-f63b-4940-a272-234713ac4038" />
