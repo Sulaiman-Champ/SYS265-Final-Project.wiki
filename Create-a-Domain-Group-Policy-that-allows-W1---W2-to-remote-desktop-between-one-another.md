@@ -1,55 +1,3 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>RDP GPO for W01-DDC1 and W02-DDC1</title>
-  <style>
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-      font-size: 16px;
-      line-height: 1.6;
-      color: #24292e;
-      max-width: 900px;
-      margin: 40px auto;
-      padding: 0 20px;
-    }
-    h1 { font-size: 2em; border-bottom: 1px solid #eaecef; padding-bottom: 10px; margin-bottom: 16px; }
-    h2 { font-size: 1.5em; border-bottom: 1px solid #eaecef; padding-bottom: 8px; margin-top: 40px; margin-bottom: 16px; }
-    h3 { font-size: 1.2em; margin-top: 24px; margin-bottom: 12px; }
-    p { margin: 0 0 16px; }
-    hr { border: none; border-top: 1px solid #eaecef; margin: 32px 0; }
-    code {
-      background: #f6f8fa;
-      border: 1px solid #e1e4e8;
-      border-radius: 4px;
-      padding: 2px 6px;
-      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
-      font-size: 0.9em;
-    }
-    pre {
-      background: #f6f8fa;
-      border: 1px solid #e1e4e8;
-      border-radius: 6px;
-      padding: 16px;
-      overflow-x: auto;
-      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
-      font-size: 0.9em;
-      line-height: 1.5;
-      margin: 0 0 16px;
-    }
-    pre code { background: none; border: none; padding: 0; font-size: 1em; }
-    ol, ul { margin: 0 0 16px; padding-left: 2em; }
-    li { margin-bottom: 4px; }
-    table { border-collapse: collapse; width: 100%; margin: 0 0 16px; }
-    th { background: #f6f8fa; font-weight: 600; }
-    th, td { border: 1px solid #e1e4e8; padding: 8px 14px; text-align: left; }
-    tr:nth-child(even) td { background: #f6f8fa; }
-    strong { font-weight: 600; }
-    em { font-style: italic; }
-  </style>
-</head>
-<body>
-
 <h1>RDP GPO for W01-DDC1 and W02-DDC1</h1>
 
 <p>This document covers the process of creating a Group Policy Object (GPO) that enables Remote Desktop Protocol (RDP) on workstations W01-DDC1 and W02-DDC1, and verifies bidirectional RDP connectivity between them.</p>
@@ -267,10 +215,7 @@ ipconfig</code></pre>
   <li>Time sync between workstations and DC01 confirmed ✅</li>
 </ul>
 
-<p>Members of the domain can successfully RDP between W01-DDC1 and W02-DDC1. This satisfies requirement <strong>3.8</strong>.</p>
-
-</body>
-</html>
+<p>Members of the domain can successfully RDP between W01-DDC1 and W02-DDC1.</p>
 
 <img width="1458" height="392" alt="{54BD0CA8-06D2-4CA3-9151-8951574B6A51}" src="https://github.com/user-attachments/assets/9fbe6e77-0f52-499b-9714-6848ccba3b33" />
 <img width="1458" height="385" alt="{77A65626-31A0-4087-B522-C11B00852138}" src="https://github.com/user-attachments/assets/7561a487-6547-4526-857a-aebe8a8181e9" />
