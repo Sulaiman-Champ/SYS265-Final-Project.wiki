@@ -167,8 +167,7 @@ enumerate = True
 </ul>
 <p>
   Members of the <strong>linux-admins</strong> Active Directory security group can
-  successfully sudo to root on <strong>util-ddc1</strong>. This satisfies requirement
-  <strong>3.6</strong>.
+  successfully sudo to root on <strong>util-ddc1</strong>.
 </p>
 
 <img width="1737" height="392" alt="{71CFCC10-5C81-4C23-AA36-A3A6D289A420}" src="https://github.com/user-attachments/assets/4f74ca9b-799b-4180-9ff6-2331d36611dd" />
