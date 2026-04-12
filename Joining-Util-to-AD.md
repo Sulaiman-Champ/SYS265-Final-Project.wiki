@@ -132,3 +132,4 @@ realm list
 id Administrator@degenerates.local</code></pre>
 
 <img width="1735" height="508" alt="{722D4B9E-D9C5-4C14-B635-55A93125BC8F}" src="https://github.com/user-attachments/assets/42141096-f63b-4940-a272-234713ac4038" />
+<img width="735" height="165" alt="{26A1771D-4084-4EA9-BAB1-D3C909FF1A3B}" src="https://github.com/user-attachments/assets/c668a534-34ba-48d0-8c48-594026a0012f" />
