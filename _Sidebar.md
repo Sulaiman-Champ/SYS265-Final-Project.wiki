@@ -22,6 +22,9 @@
   <li><a href="/Sulaiman-Champ/SYS265-Final-Project/wiki/Util-Config">Util Config</a></li>
   <li><a href="/Sulaiman-Champ/SYS265-Final-Project/wiki/DFS1-&-DFS2-Config">File Server Config</a></li>
   <li><a href="/Sulaiman-Champ/SYS265-Final-Project/wiki/Docker">Docker Config</a></li>
+  <li><a href="/Sulaiman-Champ/SYS265-Final-Project/wiki/Creating-an-AD-security-group-called-linux‐admins">Linux Admins Docs</a></li>
+  <li><a href="/Sulaiman-Champ/SYS265-Final-Project/wiki/Docker">Docker Config</a></li>
+  <li><a href="/Sulaiman-Champ/SYS265-Final-Project/wiki/Docker">Docker Config</a></li>
 </ul>
 
 
