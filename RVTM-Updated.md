@@ -82,7 +82,7 @@
       <td><a href="https://github.com/Sulaiman-Champ/SYS265-Final-Project/wiki/Create-a-Domain-Group-Policy-that-allows-W1---W2-to-remote-desktop-between-one-another">RDP GPO Documentation</a></td>
       <td>RDP from W1 to W2 and vice versa</td>
       <td></td>
-      <td>In Progress</td>
+      <td>Complete</td>
     </tr>
     <tr>
       <td>9</td>
