@@ -87,8 +87,8 @@
     <tr>
       <td>9</td>
       <td>GPO - Corporate wallpaper applied to W1+W2+MGMT1</td>
-      <td></td>
-      <td></td>
+      <td>Sulaiman</td>
+      <td><a href="https://github.com/Sulaiman-Champ/SYS265-Final-Project/wiki/Create-a-Domain-Group-Policy-that-applies-corporate-wallpaper-to-W1---W2---MGMT1">Corporate Wallpaper GPO Documentation</a></td>
       <td>Login and verify wallpaper on each machine</td>
       <td></td>
       <td>In Progress</td>
