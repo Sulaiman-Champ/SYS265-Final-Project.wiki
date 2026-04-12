@@ -78,7 +78,7 @@
     <tr>
       <td>8</td>
       <td>GPO - W1 and W2 can remote desktop between one another</td>
-      <td></td>
+      <td>Sulaiman</td>
       <td></td>
       <td>RDP from W1 to W2 and vice versa</td>
       <td></td>
