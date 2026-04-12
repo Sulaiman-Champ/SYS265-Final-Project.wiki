@@ -80,7 +80,7 @@
       <td>GPO - W1 and W2 can remote desktop between one another</td>
       <td>Sulaiman</td>
       <td><a href="https://github.com/Sulaiman-Champ/SYS265-Final-Project/wiki/Create-a-Domain-Group-Policy-that-allows-W1---W2-to-remote-desktop-between-one-another">RDP GPO Documentation</a></td>
-      <td>RDP from W1 to W2 and vice versa</td>
+      <td>RDP from W1 to W2 and vice versa <code>mstsc /v:w01-ddc1</code>&<code>mstsc /v:w02-ddc1</code></td>
       <td></td>
       <td>Complete</td>
     </tr>
