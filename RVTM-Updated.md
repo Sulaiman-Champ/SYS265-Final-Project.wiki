@@ -52,7 +52,7 @@
       <td>5</td>
       <td>All Windows systems and at least 1 Linux system joined to groupname.local domain</td>
       <td>Milo, Logan, and Sulaiman</td>
-      <a href="https://github.com/Sulaiman-Champ/SYS265-Final-Project/wiki/All-Windows-systems-and-at-least-1-Linux-system-joined-to-degenerates.local-domain">All Systems Joined to Domain</a>
+      <td><a href="https://github.com/Sulaiman-Champ/SYS265-Final-Project/wiki/All-Windows-systems-and-at-least-1-Linux-system-joined-to-degenerates.local-domain">All Systems Joined to Domain</a></td>
       <td>Run Get-ADComputer -Filter * on DC1</td>
       <td></td>
       <td>Complete</td>
