@@ -15,11 +15,11 @@
     <tr>
       <td>1</td>
       <td>Redundant AD - turn off DC1 or DC2, manage AD and login via W1+W2+MGMT1</td>
-      <td></td>
-      <td></td>
+      <td>Logan</td>
+      <td><a href="https://github.com/Sulaiman-Champ/SYS265-Final-Project/wiki/AD-DS-Setup---Redundancy">AD DS Setup & Redundancy Documentation</a></td>
       <td>Shut down DC1/DC2 one at a time, verify login still works</td>
       <td></td>
-      <td>In Progress</td>
+      <td>Complete</td>
     </tr>
     <tr>
       <td>2</td>
