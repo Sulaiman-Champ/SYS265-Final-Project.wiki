@@ -91,7 +91,7 @@
       <td><a href="https://github.com/Sulaiman-Champ/SYS265-Final-Project/wiki/Creating-a-Domain-Group-Policy-that-applies-corporate-wallpaper-to-W1---W2---MGMT1">Corporate Wallpaper GPO Documentation</a></td>
       <td>Login and verify wallpaper on each machine</td>
       <td></td>
-      <td>In Progress</td>
+      <td>Complete</td>
     </tr>
     <tr>
       <td>10</td>
