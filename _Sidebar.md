@@ -17,6 +17,7 @@
   <li><a href="/Sulaiman-Champ/SYS265-Final-Project/wiki/MGMT02">MGMT02 Config</a></li>
   <li><a href="/Sulaiman-Champ/SYS265-Final-Project/wiki/Joining-Util-to-AD">Joining Util to AD</a></li>
   <li><a href="/Sulaiman-Champ/SYS265-Final-Project/wiki/Ansible-Configurations">Ansible Config</a></li>
+  <li><a href="https://drive.google.com/file/d/1dcRITdRvceQ6iOcwpx-pbVdDKhS7yxd4/view?usp=sharing">Milestone 2 Video</a></li>
 </ul>
 <h2>Final</h2>
 <ul>
