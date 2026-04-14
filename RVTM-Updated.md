@@ -24,11 +24,11 @@
     <tr>
       <td>2</td>
       <td>DHCP1 and DHCP2 redundant - ipconfig /release and /renew from W1</td>
-      <td></td>
-      <td></td>
+      <td>Milo</td>
+      <td><a href="https://github.com/Sulaiman-Champ/SYS265-Final-Project/wiki/DHCP01-&-DHCP02-Docs">DHCP01 & DHCP02 Documentation</a></td>
       <td>Turn off DHCP1 or 2, run release/renew on W1</td>
       <td></td>
-      <td>In Progress</td>
+      <td>Complete</td>
     </tr>
     <tr>
       <td>3</td>
