@@ -1,50 +1,78 @@
-<html><body>
-<!--StartFragment--><html><head></head><body><h1>DFS Profile Redirection — Group Policy</h1>
-<p><strong>Requirement 10:</strong> Create a Domain Group Policy that moves W1 and W2 user profiles and home directories to a DFS share.</p>
-<p><strong>Domain:</strong> <code>degenerates.local</code><br>
-<strong>DFS Servers:</strong> <code>dfs1-ddc1</code> (primary), <code>DFS2-DDC1</code> (secondary)<br>
-<strong>Affected Users:</strong> <code>w1-user</code>, <code>w2-user</code> (OU: Workstation Users)</p>
-<hr>
-<h2>Step 1 — Create DFS folders and shares</h2>
-<p>Run on <strong>both dfs1-ddc1 and DFS2-DDC1</strong>:</p>
-<pre><code class="language-powershell">New-Item -Path "C:\DFS\Profiles" -ItemType Directory -Force
+# DFS Profile Redirection — Group Policy
+ 
+**Requirement 10:** Create a Domain Group Policy that moves W1 and W2 user profiles and home directories to a DFS share.
+ 
+**Domain:** `degenerates.local`  
+**DFS Servers:** `dfs1-ddc1` (primary), `DFS2-DDC1` (secondary)  
+**Affected Users:** `w1-user`, `w2-user` (OU: Workstation Users)
+ 
+---
+ 
+## Step 1 — Create DFS folders and shares
+ 
+Run on **both dfs1-ddc1 and DFS2-DDC1**:
+ 
+```powershell
+New-Item -Path "C:\DFS\Profiles" -ItemType Directory -Force
 New-Item -Path "C:\DFS\HomeDirectories" -ItemType Directory -Force
-
+ 
 New-SmbShare -Name "Profiles$" -Path "C:\DFS\Profiles" -FullAccess "degenerates\Domain Admins" -ChangeAccess "degenerates\Domain Users"
 New-SmbShare -Name "HomeDirectories$" -Path "C:\DFS\HomeDirectories" -FullAccess "degenerates\Domain Admins" -ChangeAccess "degenerates\Domain Users"
-</code></pre>
-&lt;!-- SCREENSHOT: New-Item and New-SmbShare output on dfs1-ddc1 and DFS2-DDC1 --&gt;
-<hr>
-<h2>Step 2 — Set NTFS permissions</h2>
-<p>Run on <strong>both DFS servers</strong>:</p>
-<pre><code class="language-powershell">$acl = Get-Acl "C:\DFS\Profiles"
+```
+ 
+<img width="569" height="750" alt="{A6F7EBAA-D65A-47C9-ABFE-CB9560D5143B}" src="https://github.com/user-attachments/assets/3129c665-c027-47f1-bea4-3c9da2cb1435" />
+ 
+---
+ 
+## Step 2 — Set NTFS permissions
+ 
+Run on **both DFS servers**:
+ 
+```powershell
+$acl = Get-Acl "C:\DFS\Profiles"
 $rule = New-Object System.Security.AccessControl.FileSystemAccessRule("degenerates\Domain Users","Modify","ContainerInherit,ObjectInherit","None","Allow")
 $acl.SetAccessRule($rule)
 Set-Acl "C:\DFS\Profiles" $acl
-
+ 
 $acl = Get-Acl "C:\DFS\HomeDirectories"
 $acl.SetAccessRule($rule)
 Set-Acl "C:\DFS\HomeDirectories" $acl
-</code></pre>
-&lt;!-- SCREENSHOT: ACL commands completing on both DFS servers --&gt;
-<hr>
-<h2>Step 3 — Create DFS namespace and add targets</h2>
-<p>Run from <strong>MGMT1</strong>:</p>
-<pre><code class="language-powershell">New-DfsnRoot -TargetPath "\\dfs1-ddc1\Profiles$" -Type DomainV2 -Path "\\degenerates.local\Profiles"
-New-DfsnRoot -TargetPath "\\dfs1-ddc1\HomeDirectories$" -Type DomainV2 -Path "\\degenerates.local\HomeDirectories"
+```
+ 
+<img width="832" height="117" alt="{E9CC49EA-104A-4072-8543-FB06A6AB3B51}" src="https://github.com/user-attachments/assets/bb7d8020-4241-40db-a83f-57144fb94201" />
 
+> dfs1-ddc1 example
+---
+ 
+## Step 3 — Create DFS namespace and add targets
+ 
+Run from **MGMT1**:
+ 
+```powershell
+New-DfsnRoot -TargetPath "\\dfs1-ddc1\Profiles$" -Type DomainV2 -Path "\\degenerates.local\Profiles"
+New-DfsnRoot -TargetPath "\\dfs1-ddc1\HomeDirectories$" -Type DomainV2 -Path "\\degenerates.local\HomeDirectories"
+ 
 New-DfsnRootTarget -Path "\\degenerates.local\Profiles" -TargetPath "\\DFS2-DDC1\Profiles$"
 New-DfsnRootTarget -Path "\\degenerates.local\HomeDirectories" -TargetPath "\\DFS2-DDC1\HomeDirectories$"
-</code></pre>
-<p>Verify:</p>
-<pre><code class="language-powershell">Get-DfsnRootTarget -Path "\\degenerates.local\Profiles"
+```
+ 
+Verify:
+ 
+```powershell
+Get-DfsnRootTarget -Path "\\degenerates.local\Profiles"
 Get-DfsnRootTarget -Path "\\degenerates.local\HomeDirectories"
-</code></pre>
-&lt;!-- SCREENSHOT: Get-DfsnRootTarget showing both targets Online for Profiles and HomeDirectories --&gt;
-<hr>
-<h2>Step 4 — Configure DFS replication</h2>
-<p>Run from <strong>MGMT1</strong>:</p>
-<pre><code class="language-powershell"># Profiles
+```
+ 
+<img width="1076" height="404" alt="{120DEED2-4E5E-486A-B84C-9BC4E37F0865}" src="https://github.com/user-attachments/assets/cd904f08-6c19-45aa-896c-1166292ee850" />
+ 
+---
+ 
+## Step 4 — Configure DFS replication
+ 
+Run from **MGMT1**:
+ 
+```powershell
+# Profiles
 New-DfsReplicationGroup -GroupName "ProfilesRG" -DomainName "degenerates.local"
 New-DfsReplicatedFolder -GroupName "ProfilesRG" -FolderName "Profiles" -DomainName "degenerates.local"
 Add-DfsrMember -GroupName "ProfilesRG" -ComputerName "dfs1-ddc1" -DomainName "degenerates.local"
@@ -52,7 +80,7 @@ Add-DfsrMember -GroupName "ProfilesRG" -ComputerName "DFS2-DDC1" -DomainName "de
 Set-DfsrMembership -GroupName "ProfilesRG" -FolderName "Profiles" -ComputerName "dfs1-ddc1" -ContentPath "C:\DFS\Profiles" -PrimaryMember $true -DomainName "degenerates.local" -Force
 Set-DfsrMembership -GroupName "ProfilesRG" -FolderName "Profiles" -ComputerName "DFS2-DDC1" -ContentPath "C:\DFS\Profiles" -PrimaryMember $false -DomainName "degenerates.local" -Force
 Add-DfsrConnection -GroupName "ProfilesRG" -SourceComputerName "dfs1-ddc1" -DestinationComputerName "DFS2-DDC1" -DomainName "degenerates.local"
-
+ 
 # HomeDirectories
 New-DfsReplicationGroup -GroupName "HomeDirectoriesRG" -DomainName "degenerates.local"
 New-DfsReplicatedFolder -GroupName "HomeDirectoriesRG" -FolderName "HomeDirectories" -DomainName "degenerates.local"
@@ -61,67 +89,112 @@ Add-DfsrMember -GroupName "HomeDirectoriesRG" -ComputerName "DFS2-DDC1" -DomainN
 Set-DfsrMembership -GroupName "HomeDirectoriesRG" -FolderName "HomeDirectories" -ComputerName "dfs1-ddc1" -ContentPath "C:\DFS\HomeDirectories" -PrimaryMember $true -DomainName "degenerates.local" -Force
 Set-DfsrMembership -GroupName "HomeDirectoriesRG" -FolderName "HomeDirectories" -ComputerName "DFS2-DDC1" -ContentPath "C:\DFS\HomeDirectories" -PrimaryMember $false -DomainName "degenerates.local" -Force
 Add-DfsrConnection -GroupName "HomeDirectoriesRG" -SourceComputerName "dfs1-ddc1" -DestinationComputerName "DFS2-DDC1" -DomainName "degenerates.local"
-</code></pre>
-&lt;!-- SCREENSHOT: Replication group and connection output showing State: Normal for both groups --&gt;
-<hr>
-<h2>Step 5 — Create and configure the GPO</h2>
-<p>Run from <strong>MGMT1</strong>:</p>
-<pre><code class="language-powershell">New-GPO -Name "DFS-ProfileRedirection" -Domain "degenerates.local"
+```
+
+ 
+---
+ 
+## Step 5 — Create and configure the GPO
+ 
+Run from **MGMT1**:
+ 
+```powershell
+New-GPO -Name "DFS-ProfileRedirection" -Domain "degenerates.local"
 New-GPLink -Name "DFS-ProfileRedirection" -Target "OU=Workstation Users,DC=degenerates,DC=local"
-
+ 
 $gpo = "DFS-ProfileRedirection"
-
+ 
 Set-GPRegistryValue -Name $gpo `
   -Key "HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders" `
   -ValueName "Personal" -Type ExpandString `
   -Value "\\degenerates.local\HomeDirectories\%USERNAME%"
-
+ 
 Set-GPRegistryValue -Name $gpo `
   -Key "HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders" `
   -ValueName "Desktop" -Type ExpandString `
   -Value "\\degenerates.local\Profiles\%USERNAME%\Desktop"
-</code></pre>
-&lt;!-- SCREENSHOT: Set-GPRegistryValue output showing UserVersion incrementing for Personal and Desktop --&gt;
-<hr>
-<h2>Step 6 — Create users, OU, and set profile paths</h2>
-<p>Run from <strong>MGMT1</strong>:</p>
-<pre><code class="language-powershell">New-ADUser -Name "w1-user" -SamAccountName "w1-user" -AccountPassword (ConvertTo-SecureString "ILoveJoe2026!" -AsPlainText -Force) -Enabled $true
+```
+ 
+<img width="756" height="616" alt="{5A83DF9F-3347-42F0-9362-FF2617FE591E}" src="https://github.com/user-attachments/assets/02c055b3-a9a5-4d85-aa0f-bccf52add4e9" />
+ 
+---
+ 
+## Step 6 — Create users, OU, and set profile paths
+ 
+Run from **MGMT1**:
+ 
+```powershell
+New-ADUser -Name "w1-user" -SamAccountName "w1-user" -AccountPassword (ConvertTo-SecureString "ILoveJoe2026!" -AsPlainText -Force) -Enabled $true
 New-ADUser -Name "w2-user" -SamAccountName "w2-user" -AccountPassword (ConvertTo-SecureString "ILoveJoe2026!" -AsPlainText -Force) -Enabled $true
-
+ 
 New-ADOrganizationalUnit -Name "Workstation Users" -Path "DC=degenerates,DC=local"
-
+ 
 Move-ADObject -Identity "CN=w1-user,CN=Users,DC=degenerates,DC=local" -TargetPath "OU=Workstation Users,DC=degenerates,DC=local"
 Move-ADObject -Identity "CN=w2-user,CN=Users,DC=degenerates,DC=local" -TargetPath "OU=Workstation Users,DC=degenerates,DC=local"
-
+ 
 Get-ADUser -Filter * -SearchBase "OU=Workstation Users,DC=degenerates,DC=local" | ForEach-Object {
     Set-ADUser $_ `
       -ProfilePath "\\degenerates.local\Profiles\$($_.SamAccountName)" `
       -HomeDirectory "\\degenerates.local\HomeDirectories\$($_.SamAccountName)" `
       -HomeDrive "H:"
 }
-</code></pre>
-<p>Verify:</p>
-<pre><code class="language-powershell">Get-ADUser -Filter * -SearchBase "OU=Workstation Users,DC=degenerates,DC=local" `
+```
+ 
+Verify:
+ 
+```powershell
+Get-ADUser -Filter * -SearchBase "OU=Workstation Users,DC=degenerates,DC=local" `
   -Properties ProfilePath, HomeDirectory, HomeDrive | `
   Select-Object Name, ProfilePath, HomeDirectory, HomeDrive
-</code></pre>
-&lt;!-- SCREENSHOT: Get-ADUser output showing correct ProfilePath and HomeDirectory for w1-user and w2-user --&gt;
-<hr>
-<h2>Step 7 — Verify on W1 and W2</h2>
-<p>Log into W1 as <code>w1-user</code>, log into W2 as <code>w2-user</code>. Run on each:</p>
-<pre><code class="language-cmd">gpupdate /force
+```
+ 
+<img width="752" height="252" alt="{CFAA43E2-B0FB-4DB2-94CD-E46A8819BC90}" src="https://github.com/user-attachments/assets/019e243f-8e94-47c5-8356-46f0bea25caf" />
+ 
+---
+ 
+## Step 7 — Verify on W1 and W2
+ 
+Log into W1 as `w1-user`, log into W2 as `w2-user`. Run on each:
+ 
+```cmd
+gpupdate /force
 gpresult /r /scope:user
-</code></pre>
-<p>Confirm <code>DFS-ProfileRedirection</code> appears under Applied Group Policy Objects and the Roaming Profile path shows <code>\\degenerates.local\Profiles\&lt;username&gt;.V6</code>.</p>
-&lt;!-- SCREENSHOT: gpresult /r output on W01-DDC1 showing DFS-ProfileRedirection applied and Roaming Profile path --&gt;
-&lt;!-- SCREENSHOT: gpresult /r output on W02-DDC1 showing DFS-ProfileRedirection applied and Roaming Profile path --&gt;
-<hr>
-<h2>RVTM — Requirement 10</h2>
-
-Requirement | Description | Documentation | Test | Result
--- | -- | -- | -- | --
-10 | Domain GPO moves W1 and W2 user profiles and home directories to a DFS share | This page | See test below | Pass
-
-</body></html><!--EndFragment-->
-</body>
-</html>
+```
+ 
+Confirm `DFS-ProfileRedirection` appears under Applied Group Policy Objects and the Roaming Profile path shows `\\degenerates.local\Profiles\<username>.V6`.
+ 
+<img width="749" height="500" alt="{C8781A0B-0A15-462B-BC5D-9A9FABA3180D}" src="https://github.com/user-attachments/assets/776e0b67-075b-4e2e-893a-9f3d4f60eff7" />
+<img width="682" height="477" alt="{6432F116-C484-4EBA-987B-664479B9C275}" src="https://github.com/user-attachments/assets/e4de3b61-de04-47e3-8871-fc904ed86f0a" />
+ 
+---
+ 
+## RVTM — Requirement 10
+ 
+| Requirement | Description | Documentation | Test | Result |
+|---|---|---|---|---|
+| 10 | Domain GPO moves W1 and W2 user profiles and home directories to a DFS share | This page | See test below | Pass |
+ 
+### Test procedure
+ 
+1. Log into W1 as `w1-user` and W2 as `w2-user`
+2. Run `gpresult /r /scope:user` on each — confirm `DFS-ProfileRedirection` is listed under Applied Group Policy Objects
+3. Confirm Roaming Profile shows `\\degenerates.local\Profiles\<username>.V6`
+4. Confirm H: drive is mapped and points to `\\degenerates.local\HomeDirectories\<username>`
+5. Create a test file on H: and verify it appears on the DFS share from MGMT1:
+```powershell
+Get-ChildItem "\\degenerates.local\HomeDirectories\w1-user"
+Get-ChildItem "\\degenerates.local\HomeDirectories\w2-user"
+```
+ 
+### Expected results
+ 
+| Test | Expected | Actual |
+|---|---|---|
+| `DFS-ProfileRedirection` in Applied GPOs on W1 | Yes | <!-- fill in --> |
+| `DFS-ProfileRedirection` in Applied GPOs on W2 | Yes | <!-- fill in --> |
+| Roaming Profile path on W1 | `\\degenerates.local\Profiles\w1-user.V6` | <!-- fill in --> |
+| Roaming Profile path on W2 | `\\degenerates.local\Profiles\w2-user.V6` | <!-- fill in --> |
+| H: drive mapped on W1 | `\\degenerates.local\HomeDirectories\w1-user` | <!-- fill in --> |
+| H: drive mapped on W2 | `\\degenerates.local\HomeDirectories\w2-user` | <!-- fill in --> |
+| Test file visible on DFS share from MGMT1 | File present in HomeDirectories share | <!-- fill in --> |
+ 
