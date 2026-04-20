@@ -1,4 +1,4 @@
-# SYS-265 Group Project — Environment Wiki
+# DNS Degenerates — Environment Wiki
 
 ## Project Overview
 
