@@ -142,7 +142,7 @@ enumerate = True
 <p>Output confirmed: hostname = <code>w02-ddc1</code> and whoami = <code>degenerates\administrator</code> ✅</p>
 
 <p>We then SSHed into Util from W02:</p>
-<pre><code>ssh administrator@degenerates.local@172.16.1.15</code></pre>
+<pre><code>ssh administrator@degenerates.local@util-ddc1</code></pre>
 
 <p>Once logged in, we escalated to root:</p>
 <pre><code>sudo su</code></pre>
