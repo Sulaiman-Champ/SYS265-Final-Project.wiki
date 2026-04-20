@@ -30,19 +30,19 @@ The following table lists all systems ("boxes") in the environment. Click the li
 
 | System | OS / Platform | IP Address(es) | Role | Notes |
 |--------|--------------|----------------|------|-------|
-| FW1 | PFSense | WAN: 10.0.17.X / LAN: 172.16.1.2 | Firewall between SYS265-WAN and GROUP-LAN | [FW1 Notes](FW1) |
+| FW1 | PFSense | WAN: 10.0.17.75 / LAN: 172.16.1.2 | Firewall between SYS265-WAN and GROUP-LAN | [FW1 Notes](FW1) |
 | Docker | Ubuntu | 172.16.1.5 | Dockerized CMS host | [Docker Notes](Docker) |
-| DHCP1 | RockyOS | 172.16.1.10 | Redundant DHCP (primary) | [DHCP1 Notes](DHCP1) |
-| DHCP2 | RockyOS | 172.16.1.11 | Redundant DHCP (secondary) | [DHCP2 Notes](DHCP2) |
+| DHCP1 | Ubuntu | 172.16.1.10 | Redundant DHCP (primary) | [DHCP1 Notes](DHCP1) |
+| DHCP2 | Ubuntu | 172.16.1.11 | Redundant DHCP (secondary) | [DHCP2 Notes](DHCP2) |
 | DC1 | Server 2019 Core | 172.16.1.12 | Redundant ADDS and DNS | [DC1 Notes](DC1) |
 | DC2 | Server 2019 Core | 172.16.1.13 | Redundant ADDS and DNS | [DC2 Notes](DC2) |
 | MGMT1 | Server 2019 GUI | 172.16.1.14 | Management workstation | [MGMT1 Notes](MGMT1) |
-| MGMT2 | Ubuntu | TBD (outside DHCP scope) | Ansible / Network Management | [MGMT2 Notes](MGMT2) |
-| DFS1 | Server 2019 Core | TBD | Distributed File System (profiles & desktops) | [DFS1 Notes](DFS1) |
-| DFS2 | Server 2019 Core | TBD | Distributed File System (profiles & desktops) | [DFS2 Notes](DFS2) |
+| MGMT2 | Ubuntu | 172.16.1.20 | Ansible / Network Management | [MGMT2 Notes](MGMT2) |
+| DFS1 | Server 2019 Core | DHCP(.100-.150) | Distributed File System (profiles & desktops) | [DFS1 Notes](DFS1) |
+| DFS2 | Server 2019 Core | DHCP (.100-.150) | Distributed File System (profiles & desktops) | [DFS2 Notes](DFS2) |
 | W1 | Windows 10 | DHCP (.100–.150) | Domain-joined workstation | [W1 Notes](W1) |
 | W2 | Windows 10 | DHCP (.100–.150) | Domain-joined workstation | [W2 Notes](W2) |
-| Util | RockyOS | 172.16.1.15 | Domain-joined utility server | [Util Notes](Util) |
+| Util | Ubuntu | 172.16.1.15 | Domain-joined utility server | [Util Notes](Util) |
 
 ---
 
