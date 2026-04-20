@@ -2,6 +2,8 @@
 <body>
 <!--StartFragment--><html><head></head><body><h1>Ansible Management Server Setup: Ubuntu, Linux Nodes, and Windows Nodes</h1>
 <p>This guide walks through configuring an Ubuntu-based Ansible management server and connecting it to both Linux and Windows managed nodes. Every step is written for beginners — no prior knowledge of Ansible or SSH is assumed.</p>
+
+<h2> [Scripts:](https://github.com/Sulaiman-Champ/SYS265-Final-Project) </h2>
 <hr>
 <h2>System Overview</h2>
 <p>The environment in this guide consists of the following machines:</p>
@@ -13,7 +15,6 @@ Required Packages | ansible, sshpass, python3-paramiko
 Authentication Method | SSH key-based (Linux) and password (Windows)
 Managed Node Types | Linux (any distro), Windows (with OpenSSH)
 Remote Access Method | SSH (port 22)
-
 
 <p>The management server runs Ansible and initiates all connections. Managed nodes do not run Ansible — they only receive and execute instructions.</p>
 <hr>
