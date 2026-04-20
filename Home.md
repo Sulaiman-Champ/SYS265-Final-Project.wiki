@@ -1,17 +1,14 @@
-Welcome to the SYS265-Final-Project wiki!
+Optimize this prompt for claude:
+Create a homepage for our enviroment with the following information and using the provided context in the other document. 
 
+Team member names: Sulaiman Rasooli, Milo Sanokklis, Logan Savage
 
+- need a brief description of the project and environment
 
-ALl boxes Docs:
+- Need a list of all the boxes on the homepage with links to every notes page that involves them.
 
-sadguhnklml
-asdhuo
-dsahoi
+- need an image of the networking diagram on this page
 
-Networking Diagram:
-9sda8hujim
-dohasji
+- need a link to the RSV on this page
 
-RSVT:
-dhasumkdai
-d89ashij
+And use the formatting listed below:
