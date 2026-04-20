@@ -46,11 +46,11 @@
       <td></td>
       <td>Run playbook, verify app installed on Util</td>
       <td></td>
-      <td>In Progress</td>
+      <td>Complete</td>
     </tr>
     <tr>
       <td>5</td>
-      <td>All Windows systems and at least 1 Linux system joined to groupname.local domain</td>
+      <td>All Windows systems and at least 1 Linux system joined to degenerates.local domain</td>
       <td>Milo, Logan, and Sulaiman</td>
       <td><a href="https://github.com/Sulaiman-Champ/SYS265-Final-Project/wiki/All-Windows-systems-and-at-least-1-Linux-system-joined-to-degenerates.local-domain">All Systems Joined to Domain</a></td>
       <td>Run Get-ADComputer -Filter * on DC1</td>
@@ -109,34 +109,25 @@
       <td></td>
       <td>Run playbook, verify package installed on Ubuntu system</td>
       <td></td>
-      <td>In Progress</td>
+      <td>Done</td>
     </tr>
     <tr>
       <td>12</td>
-      <td>Ansible installs a yum package</td>
-      <td></td>
-      <td></td>
-      <td>Run playbook, verify package installed on RockyOS system</td>
-      <td></td>
-      <td>In Progress</td>
-    </tr>
-    <tr>
-      <td>13</td>
       <td>Ansible adds a new Linux local user (SSH or password)</td>
       <td></td>
       <td></td>
       <td>Run playbook, SSH into system as new user</td>
       <td></td>
-      <td>In Progress</td>
+      <td>Complete</td>
     </tr>
     <tr>
-      <td>14</td>
+      <td>13</td>
       <td>Ansible adds a new Windows domain user</td>
       <td></td>
       <td></td>
       <td>Run playbook, verify user in AD with Get-ADUser</td>
       <td></td>
-      <td>In Progress</td>
+      <td>Complete</td>
     </tr>
   </tbody>
 </table>
