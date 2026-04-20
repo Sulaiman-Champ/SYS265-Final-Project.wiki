@@ -1,4 +1,4 @@
-## Docker01 Configuration
+## Configuration
 
 The new VM on your system will be CLI Ubuntu, so new commands will be required to do things we have done previously
 
