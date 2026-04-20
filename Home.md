@@ -30,7 +30,7 @@ The following table lists all systems ("boxes") in the environment. Click the li
 
 | System | OS / Platform | IP Address(es) | Role | Docs |
 |--------|--------------|----------------|------|------|
-| FW1 | PFSense | WAN: 10.0.17.X / LAN: 172.16.1.2 | Firewall between SYS265-WAN and GROUP-LAN | [Firewall Setup](/Sulaiman-Champ/SYS265-Final-Project/wiki/Firewall-Setup) |
+| FW1 | PFSense | WAN: 10.0.17.75 / LAN: 172.16.1.2 | Firewall between SYS265-WAN and GROUP-LAN | [Firewall Setup](/Sulaiman-Champ/SYS265-Final-Project/wiki/Firewall-Setup) |
 | Docker | Ubuntu | 172.16.1.5 | Dockerized CMS host | [Docker Config](/Sulaiman-Champ/SYS265-Final-Project/wiki/Docker) |
 | DHCP1 | Ubuntu | 172.16.1.10 | Redundant DHCP (primary) | [DHCP01 & DHCP02 Docs](/Sulaiman-Champ/SYS265-Final-Project/wiki/DHCP01-&-DHCP02-Docs) |
 | DHCP2 | Ubuntu | 172.16.1.11 | Redundant DHCP (secondary) | [DHCP01 & DHCP02 Docs](/Sulaiman-Champ/SYS265-Final-Project/wiki/DHCP01-&-DHCP02-Docs) |
@@ -38,10 +38,10 @@ The following table lists all systems ("boxes") in the environment. Click the li
 | DC2 | Server 2019 Core | 172.16.1.13 | Redundant ADDS and DNS for degenerates.local | [AD DS Setup Redundancy](/Sulaiman-Champ/SYS265-Final-Project/wiki/AD-DS-Setup---Redundancy) |
 | MGMT1 | Server 2019 GUI | 172.16.1.14 | Management workstation | |
 | MGMT2 | Ubuntu | TBD (outside DHCP scope) | Ansible / Network Management | [MGMT02](/Sulaiman-Champ/SYS265-Final-Project/wiki/MGMT02) · [Ansible Configurations](/Sulaiman-Champ/SYS265-Final-Project/wiki/Ansible-Configurations) |
-| DFS1 | Server 2019 Core | TBD | Distributed File System (profiles & desktops) | [DFS Shares](/Sulaiman-Champ/SYS265-Final-Project/wiki/DFS-Shares) |
-| DFS2 | Server 2019 Core | TBD | Distributed File System (profiles & desktops) | [DFS Shares](/Sulaiman-Champ/SYS265-Final-Project/wiki/DFS-Shares) |
-| W1 | Windows 10 | DHCP (.100–.150) | Domain-joined workstation | [Joining W01 & W02 to AD](/Sulaiman-Champ/SYS265-Final-Project/wiki/Joining-W01-&-W02-to-AD) |
-| W2 | Windows 10 | DHCP (.100–.150) | Domain-joined workstation | [Joining W01 & W02 to AD](/Sulaiman-Champ/SYS265-Final-Project/wiki/Joining-W01-&-W02-to-AD) |
+| DFS1 | Server 2019 Core | DHCP (.100–.150)| Distributed File System (profiles & desktops) | [DFS Shares](/Sulaiman-Champ/SYS265-Final-Project/wiki/DFS-Shares) |
+| DFS2 | Server 2019 Core | DHCP (.100–.150)| Distributed File System (profiles & desktops) | [DFS Shares](/Sulaiman-Champ/SYS265-Final-Project/wiki/DFS-Shares) |
+| W1 | Windows 11 | DHCP (.100–.150) | Domain-joined workstation | [Joining W01 & W02 to AD](/Sulaiman-Champ/SYS265-Final-Project/wiki/Joining-W01-&-W02-to-AD) |
+| W2 | Windows 11 | DHCP (.100–.150) | Domain-joined workstation | [Joining W01 & W02 to AD](/Sulaiman-Champ/SYS265-Final-Project/wiki/Joining-W01-&-W02-to-AD) |
 | Util | Ubuntu | 172.16.1.15 | Domain-joined utility server | [Joining Util to AD](/Sulaiman-Champ/SYS265-Final-Project/wiki/Joining-Util-to-AD) · [Util Config](/Sulaiman-Champ/SYS265-Final-Project/wiki/Util-Config) |
 
 ---
