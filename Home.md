@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-This wiki documents the medium-sized enterprise environment built by the SYS-265 group project team. The environment simulates a real-world corporate network, including redundant domain services, DHCP, file systems, management infrastructure, and containerized services. All systems are deployed and managed across a segmented LAN behind a PFSense firewall, with the goal of passing a series of client-facing milestone acceptance tests.
+This wiki documents the medium-sized enterprise environment built by the DNS Degenerates. The environment simulates a real-world corporate network, including redundant domain services, DHCP, file systems, management infrastructure, and containerized services. All systems are deployed and managed across a segmented LAN behind a PFSense firewall, with the goal of passing a series of client-facing milestone acceptance tests.
 
 ### Team Members
 
