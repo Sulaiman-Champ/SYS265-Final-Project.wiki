@@ -37,7 +37,7 @@ The following table lists all systems ("boxes") in the environment. Click the li
 | DC1 | Server 2019 Core | 172.16.1.12 | Redundant ADDS and DNS for degenerates.local | [AD DS Setup Redundancy](/Sulaiman-Champ/SYS265-Final-Project/wiki/AD-DS-Setup---Redundancy) |
 | DC2 | Server 2019 Core | 172.16.1.13 | Redundant ADDS and DNS for degenerates.local | [AD DS Setup Redundancy](/Sulaiman-Champ/SYS265-Final-Project/wiki/AD-DS-Setup---Redundancy) |
 | MGMT1 | Server 2019 GUI | 172.16.1.14 | Management workstation | |
-| MGMT2 | Ubuntu | TBD (outside DHCP scope) | Ansible / Network Management | [MGMT02](/Sulaiman-Champ/SYS265-Final-Project/wiki/MGMT02) · [Ansible Configurations](/Sulaiman-Champ/SYS265-Final-Project/wiki/Ansible-Configurations) |
+| MGMT2 | Ubuntu | TBD (outside DHCP scope) | Ansible / Network Management | [MGMT02](/Sulaiman-Champ/SYS265-Final-Project/wiki/MGMT02) · [Ansible Configurations](/Sulaiman-Champ/SYS265-Final-Project/wiki/Ansible-Configurations) · [Ansible Scripts](https://github.com/Sulaiman-Champ/SYS265-Final-Project) |
 | DFS1 | Server 2019 Core | DHCP (.100–.150)| Distributed File System (profiles & desktops) | [DFS Shares](/Sulaiman-Champ/SYS265-Final-Project/wiki/DFS-Shares) |
 | DFS2 | Server 2019 Core | DHCP (.100–.150)| Distributed File System (profiles & desktops) | [DFS Shares](/Sulaiman-Champ/SYS265-Final-Project/wiki/DFS-Shares) |
 | W1 | Windows 11 | DHCP (.100–.150) | Domain-joined workstation | [Joining W01 & W02 to AD](/Sulaiman-Champ/SYS265-Final-Project/wiki/Joining-W01-&-W02-to-AD) |
