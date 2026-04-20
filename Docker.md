@@ -98,3 +98,17 @@ Verify group membership:
 ```bash
 groups
 ```
+
+#### Step 3 - Launching Grav
+
+```
+# Pull and run
+docker run -d -p 8080:80 -v grav_site:/var/www/html getgrav/grav
+
+# Open browser
+open http://172.16.1.5:8080
+```
+
+From there, use create an admin account and customize your homepage as needed
+
+<img width="1272" height="708" alt="{F2E9FD2D-F6E2-4E6E-A232-13D14BD46969}" src="https://github.com/user-attachments/assets/2fe0410c-88ef-4223-9f8f-3756310a116e" />
