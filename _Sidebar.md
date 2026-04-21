@@ -25,7 +25,7 @@
   <li><a href="/Sulaiman-Champ/SYS265-Final-Project/wiki/Util-Config">Util Config</a></li>
   <li><a href="/Sulaiman-Champ/SYS265-Final-Project/wiki/DFS-Shares">File Server Config</a></li>
   <li><a href="/Sulaiman-Champ/SYS265-Final-Project/wiki/Docker">Docker Config</a></li>  
-  <li><a href="[/Sulaiman-Champ/SYS265-Final-Project/wiki/Docker](https://drive.google.com/file/d/1tJaXUYo1ak4WWoMEVqQ1cuM2ARmXnthY/view?usp=sharing)">Docker Config</a></li>
+  <li><a href="https://drive.google.com/file/d/1tJaXUYo1ak4WWoMEVqQ1cuM2ARmXnthY/view?usp=sharing">Docker Proof Video</a></li>
   <li><a href="/Sulaiman-Champ/SYS265-Final-Project/wiki/Creating-an-AD-security-group-called-linux‐admins">Linux Admins Docs</a></li>
   <li><a href="https://drive.google.com/file/d/1IPdppCQXTiISUjAFDH0KN1nSgeUA5rM5/view?usp=drive_link">Linux Admins Proof Video</a></li>
   <li><a href="/Sulaiman-Champ/SYS265-Final-Project/wiki/Creating-a-Domain-Group-Policy-that-allows-W1---W2-to-remote-desktop-between-one-another">W1 & W2 RDP Docs</a></li>
