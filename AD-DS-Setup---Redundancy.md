@@ -1,41 +1,46 @@
 # Redundant Active Directory Domain Services — Build Guide
  
-> Windows Server 2019 Core — CLI only, no GUI.  
-> Domain: `degenerates.local` | DC01-DDC1 (`172.16.1.12`) + DC02-DDC1 (`172.16.1.13`) — redundant AD DS and DNS.
-  
+Windows Server 2019 Core, CLI only, no GUI. Domain: `degenerates.local` | DC01-DDC1 (`172.16.1.12`) + DC02-DDC1 (`172.16.1.13`) — redundant AD DS and DNS.
+ 
 ---
  
-## Phase 1 — Prepare all servers
+## Phase 1 — Prepare All Servers
  
-Run on **every server** that will become a domain controller.
+### Set Hostname
  
-### Set hostname and static IP
+Run on DC01-DDC1:
  
 ```powershell
-# On DC01-DDC1
 Rename-Computer -NewName "DC01-DDC1" -Force
 Restart-Computer
+```
  
-# On DC02-DDC1
+Run on DC02-DDC1:
+ 
+```powershell
 Rename-Computer -NewName "DC02-DDC1" -Force
 Restart-Computer
 ```
  
-After reboot, set a static IP using `netsh` (more reliable on Server Core than PowerShell cmdlets — see [troubleshooting](#troubleshooting--static-ip-on-server-core)):
+### Set Static IP
+ 
+Run on DC01-DDC1 after reboot:
  
 ```powershell
 netsh interface ip set address name="Ethernet" static 172.16.1.12 255.255.255.0 172.16.1.2
 netsh interface ip set dns name="Ethernet" static 8.8.8.8
 ```
  
-Repeat for DC02-DDC1 with IP `172.16.1.13`, pointing DNS at DC01-DDC1 once it's promoted:
+Run on DC02-DDC1 after reboot:
  
 ```powershell
 netsh interface ip set address name="Ethernet" static 172.16.1.13 255.255.255.0 172.16.1.2
 netsh interface ip set dns name="Ethernet" static 172.16.1.12
 ```
  
-### Install AD DS role
+### Install AD DS Role
+ 
+Run on both servers:
  
 ```powershell
 Install-WindowsFeature -Name AD-Domain-Services, DNS -IncludeManagementTools
@@ -43,22 +48,18 @@ Install-WindowsFeature -Name AD-Domain-Services, DNS -IncludeManagementTools
  
 ---
  
-## Phase 2 — Promote DC01-DDC1 (first DC / forest root)
+## Phase 2 — Promote DC01-DDC1
  
-Creates a new forest, makes DC01-DDC1 the first domain controller, and installs DNS.
+This creates a new forest and makes DC01-DDC1 the first domain controller with DNS installed. The server will auto-reboot when complete.
  
 ```powershell
 Install-ADDSForest -DomainName "degenerates.local"
 ```
  
-Read through the install prompts. The server will auto-reboot when complete.
- 
-After reboot, verify you are domain administrator and the domain is healthy:
+After reboot, verify domain administrator context and domain health:
  
 ```powershell
 whoami
-# Expected: degenerates\administrator
- 
 Get-ADDomain
 Get-ADForest
 netdom query fsmo
@@ -66,11 +67,13 @@ netdom query fsmo
  
 All five FSMO roles should be on DC01-DDC1.
  
+<!-- SCREENSHOT: whoami and netdom query fsmo output confirming DC01-DDC1 holds all FSMO roles -->
+ 
 ---
  
-## Phase 3 — Promote DC02-DDC1 (additional DC)
+## Phase 3 — Promote DC02-DDC1
  
-On DC02-DDC1, point DNS at DC01-DDC1 first so it can resolve the domain:
+Point DC02-DDC1 DNS at DC01-DDC1 so it can resolve the domain before joining:
  
 ```powershell
 netsh interface ip set dns name="Ethernet" static 172.16.1.12
@@ -98,27 +101,25 @@ DC02-DDC1 will reboot and begin replicating the AD database from DC01-DDC1. Both
  
 ---
  
-## Phase 4 — Verify replication
+## Phase 4 — Verify Replication
+ 
+Check replication partner status and force an immediate sync:
  
 ```powershell
-# Replication partner status
 Get-ADReplicationPartnerMetadata -Target "DC01-DDC1" -Scope Domain
- 
-# Force an immediate sync
 Sync-ADObject -Object (Get-ADDomain).DistinguishedName -Source DC01-DDC1 -Destination DC02-DDC1
- 
-# Full replication diagnostics
 repadmin /replsummary
 repadmin /showrepl
 dcdiag /test:replications /v
 ```
  
-No errors in `dcdiag` = healthy replication.
+No errors in `dcdiag` confirms healthy replication.
+ 
+<!-- SCREENSHOT: repadmin /replsummary and dcdiag output showing 0 failures -->
  
 ---
  
- 
-## Phase 5 — DNS redundancy
+## Phase 5 — DNS Redundancy
  
 AD-integrated DNS zones replicate automatically with AD, so DC02-DDC1 has DNS after promotion. Verify both DCs host the same zones:
  
@@ -127,71 +128,65 @@ Get-DnsServerZone -ComputerName DC01-DDC1
 Get-DnsServerZone -ComputerName DC02-DDC1
 ```
  
-Both should show `degenerates.local` as an `ActiveDirectory`-replication-scope zone.
- 
-Update DHCP to hand out **both DC IPs** as DNS servers so clients fail over automatically:
-- Primary DNS: `172.16.1.12` (DC01-DDC1)
-- Secondary DNS: `172.16.1.13` (DC02-DDC1)
+Both should show `degenerates.local` as an `ActiveDirectory`-replication-scope zone. Update DHCP to hand out both DC IPs as DNS servers so clients fail over automatically — primary `172.16.1.12`, secondary `172.16.1.13`.
  
 ---
  
 ## Troubleshooting — Static IP on Server Core
  
-Server Core's `sconfig` and the PowerShell `New-NetIPAddress` cmdlet can both produce errors that are confusing but fixable. Use `netsh` as the most reliable path.
+### Failed to Release DHCP Lease — Result Code 83
  
-### Common errors and fixes
+This error appears in sconfig and is benign. No active DHCP lease existed to release. Verify the IP took with `ipconfig /all` and move on.
  
-**"Failed to release DHCP lease — Result code 83"** (sconfig)  
-Benign. No active DHCP lease existed to release. Verify the IP took with `ipconfig /all` and move on.
+### $nic Is Null / InterfaceIndex Argument Is Null
  
-**`$nic` is null / InterfaceIndex argument is null**  
-The hardcoded index `-eq 1` didn't match. Find the real index first:
+The hardcoded index `-eq 1` did not match the actual adapter. Find the real index first:
+ 
 ```powershell
 Get-NetAdapter | Select-Object Name, InterfaceIndex, Status
 ```
-Then filter by name instead of index:
+ 
+Then filter by status instead of index:
+ 
 ```powershell
 $nic = Get-NetAdapter | Where-Object {$_.Status -eq "Up"} | Select-Object -First 1
 ```
  
-**`Net-NetIPAddress` not recognised**  
-Typo — the cmdlet is `New-NetIPAddress` (New, not Net).
+### Net-NetIPAddress Not Recognised
  
-**IP shows as `(Duplicate)` or falls back to `169.254.x.x` (APIPA)**  
-Windows Duplicate Address Detection (DAD) is flagging a conflict — often a ghost binding from a previous config on the same machine, not another device on the network. Full reset:
+The cmdlet is `New-NetIPAddress` — New, not Net.
+ 
+### IP Shows as Duplicate or Falls Back to 169.254.x.x
+ 
+Windows Duplicate Address Detection (DAD) is flagging a conflict, often a ghost binding from a previous config on the same machine. Full reset:
  
 ```powershell
-# 1. Flush everything
 netsh interface ip set address name="Ethernet" dhcp
 arp -d *
 ipconfig /flushdns
- 
-# 2. Disable DAD
 netsh interface ipv4 set interface "Ethernet" dadtransmits=0 store=persistent
- 
-# 3. Apply static config
 netsh interface ip set address name="Ethernet" static 172.16.1.12 255.255.255.0 172.16.1.2
 netsh interface ip set dns name="Ethernet" static 8.8.8.8
- 
-# 4. Bounce the adapter
 Disable-NetAdapter -Name "Ethernet" -Confirm:$false
 Start-Sleep -Seconds 3
 Enable-NetAdapter -Name "Ethernet" -Confirm:$false
 Start-Sleep -Seconds 5
- 
 ipconfig /all
 ```
  
-**Gateway unreachable / ARP table empty**  
-Check the ARP table after a failed ping:
+### Gateway Unreachable / ARP Table Empty
+ 
+Check the ARP table after a failed ping to determine whether the problem is layer 2 or routing:
+ 
 ```powershell
 ping 172.16.1.2 -n 1
 arp -a 172.16.1.2
 ```
-- No ARP entry → layer 2 problem (wrong vSwitch in Hyper-V/VMware, or gateway not up)
-- ARP entry present but ping fails → routing/IP config issue, apply the DAD reset above
  
-**Scan for IP conflicts before assigning**
+No ARP entry means a layer 2 problem — wrong vSwitch in Hyper-V/VMware or gateway not up. An ARP entry present with a failed ping means a routing or IP config issue — apply the DAD reset above.
+ 
+### Scan for IP Conflicts Before Assigning
+ 
 ```powershell
 1..50 | ForEach-Object {
     $ip = "172.16.1.$_"
@@ -203,42 +198,36 @@ arp -a 172.16.1.2
  
 ---
  
-## Health monitoring commands
+## Health Monitoring
  
-Run these regularly or add to a scheduled task:
+Run these regularly or add to a scheduled task to monitor domain health:
  
 ```powershell
-# Full domain controller health check
 dcdiag /v /test:replications /test:connectivity /test:dns
- 
-# Replication summary
 repadmin /replsummary
- 
-# All DC status at a glance
-Get-ADDomainController -Filter * | `
-  Select-Object Name, Site, IsReadOnly, IsGlobalCatalog, OperationMasterRoles
- 
-# FSMO role holders
+Get-ADDomainController -Filter * | Select-Object Name, Site, IsReadOnly, IsGlobalCatalog, OperationMasterRoles
 netdom query fsmo
+```
  
-# Enable Global Catalog on a DC
-Set-ADObject `
-  -Identity "CN=NTDS Settings,CN=DC02-DDC1,CN=Servers,CN=Site-B,CN=Sites,CN=Configuration,DC=degenerates,DC=local" `
-  -Replace @{options='1'}
+To verify or enable Global Catalog on DC02-DDC1:
  
-# Verify GC status
+```powershell
 Get-ADDomainController -Identity DC02-DDC1 | Select-Object IsGlobalCatalog
+Set-ADObject `
+  -Identity "CN=NTDS Settings,CN=DC02-DDC1,CN=Servers,CN=Default-First-Site-Name,CN=Sites,CN=Configuration,DC=degenerates,DC=local" `
+  -Replace @{options='1'}
 ```
  
 ---
  
-## Key operational notes
+## Key Operational Notes
  
 **NTP** — all DCs must be within 5 minutes of each other. Point non-PDC DCs at the PDC Emulator. Point the PDC Emulator at an external NTP pool.
  
-**DSRM password** — the Safe Mode Administrator Password set during promotion is a break-glass credential. Store it offline securely. Required for AD restores.
+**DSRM password** — the Safe Mode Administrator Password set during promotion is a break-glass credential. Store it offline securely. It is required for AD restores.
  
 **Backups** — AD replication is not a substitute for backup. Take regular System State backups of at least one DC:
+ 
 ```powershell
 wbadmin start systemstatebackup -backuptarget:E: -quiet
 ```
@@ -247,63 +236,46 @@ wbadmin start systemstatebackup -backuptarget:E: -quiet
  
 ## Redundancy Testing and Validation
  
-### 1. Confirm both DCs are operational
+### Confirm Both DCs Are Operational
  
 ```powershell
-# Run from either DC — both should appear healthy
 Get-ADDomainController -Filter * | Select-Object Name, Site, IsGlobalCatalog, IsReadOnly, OperationMasterRoles
 dcdiag /test:replications /test:connectivity /test:dns /v
 repadmin /replsummary
 ```
  
-### 2. Verify replication is in sync
+### Verify Replication Is in Sync
+ 
+Create a test user on DC01-DDC1, force replication, and confirm it appears on DC02-DDC1:
  
 ```powershell
-# Check replication metadata — look for 0 failures
-repadmin /showrepl
-repadmin /replsummary
- 
-# Confirm a change made on DC01-DDC1 appears on DC02-DDC1
-# Create a test user on DC01-DDC1
 New-ADUser -Name "TestRedundancy" -SamAccountName "testredundancy" -Enabled $false
- 
-# Force immediate replication
 repadmin /syncall /AdeP
- 
-# Check DC02-DDC1 received it
 Get-ADUser -Identity "testredundancy" -Server "DC02-DDC1"
- 
-# Clean up
 Remove-ADUser -Identity "testredundancy" -Confirm:$false
 ```
  
-### 3. Simulate DC01-DDC1 failure
+### Simulate DC01-DDC1 Failure
  
-Shut down or disconnect DC01-DDC1, then from a domain-joined machine or DC02-DDC1 itself:
+Shut down DC01-DDC1, then from a domain-joined machine confirm DC02-DDC1 is handling authentication and DNS:
  
 ```powershell
-# Authentication should still work via DC02-DDC1
 nltest /dsgetdc:degenerates.local
-# Confirm the returned DC is DC02-DDC1
- 
-# Verify logins still process
 whoami /fqdn
- 
-# Check DNS is still resolving via DC02-DDC1
 nslookup degenerates.local 172.16.1.13
 Resolve-DnsName degenerates.local -Server 172.16.1.13
 ```
  
-Bring DC01-DDC1 back online and confirm it rejoins replication cleanly:
+After bringing DC01-DDC1 back online, confirm it rejoins replication cleanly:
  
 ```powershell
 repadmin /showrepl
 dcdiag /test:replications /v
 ```
  
-### 4. Simulate DC02-DDC1 failure
+### Simulate DC02-DDC1 Failure
  
-Repeat the above with DC02-DDC1 offline, confirming DC01-DDC1 handles all requests alone:
+Repeat with DC02-DDC1 offline, confirming DC01-DDC1 handles all requests alone:
  
 ```powershell
 nltest /dsgetdc:degenerates.local
@@ -311,29 +283,28 @@ nslookup degenerates.local 172.16.1.12
 Resolve-DnsName degenerates.local -Server 172.16.1.12
 ```
  
-### 5. DNS redundancy validation
+### DNS Redundancy Validation
+ 
+Confirm both DCs answer authoritatively and return identical SRV records:
  
 ```powershell
-# Both DCs should answer authoritatively for the domain
 nslookup degenerates.local 172.16.1.12
 nslookup degenerates.local 172.16.1.13
- 
-# Confirm AD DNS SRV records exist on both
 nslookup -type=SRV _ldap._tcp.degenerates.local 172.16.1.12
 nslookup -type=SRV _ldap._tcp.degenerates.local 172.16.1.13
- 
-# Both should return the same SRV records pointing to both DCs
 ```
  
+<!-- SCREENSHOT: nltest output confirming DC failover and nslookup SRV records matching on both DCs -->
  
-### 7. Expected passing results summary
+### Expected Results Summary
  
 | Test | Pass condition |
-|------|---------------|
+|---|---|
 | `dcdiag /test:replications` | No errors on either DC |
 | `repadmin /replsummary` | 0 failures, replication delta < 15 min |
-| Test user replicates | Object visible on DC02-DDC1 within seconds of `syncall` |
-| DC01-DDC1 offline | `nltest` returns DC02-DDC1, logins succeed |
-| DC02-DDC1 offline | `nltest` returns DC01-DDC1, logins succeed |
+| Test user replicates | Object visible on DC02-DDC1 within seconds of syncall |
+| DC01-DDC1 offline | nltest returns DC02-DDC1, logins succeed |
+| DC02-DDC1 offline | nltest returns DC01-DDC1, logins succeed |
 | DNS on both DCs | Both return identical SRV and A records |
-| DC returns online | `repadmin /showrepl` shows 0 failures after resync |
+| DC returns online | repadmin /showrepl shows 0 failures after resync |
+ 
