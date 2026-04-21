@@ -34,6 +34,7 @@
   <li><a href="/Sulaiman-Champ/SYS265-Final-Project/wiki/Creating-a-Domain-Group-Policy-that-applies-corporate-wallpaper-to-W1---W2---MGMT1">Corporate Wallpaper Docs</a></li>
   <li><a href="https://drive.google.com/file/d/1izOwJ5y1CcIA3WJueDVLZgE2_D3e4QSZ/view?usp=drive_link">Corporate Wallpaper Proof Video</a></li>
   <li><a href="/Sulaiman-Champ/SYS265-Final-Project/wiki/All-Windows-systems-and-at-least-1-Linux-system-joined-to-degenerates.local-domain">All Windows Systems and 1 Linux System joined to the degenerates.local domain</a></li>
+  <li><a href="https://drive.google.com/file/d/1DjdXn12VJFZFcRGaep1JOmk6GO35_nBr/view?usp=sharing">All Windows and 1 Linux box joined to domain Proof Video</a></li>
 </ul>
 
 
