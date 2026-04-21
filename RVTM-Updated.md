@@ -69,7 +69,7 @@
     <tr>
       <td>7</td>
       <td>Docker installed with wiki/app of choice (NOT WordPress)</td>
-      <td></td>
+      <td>Logan</td>
       <td></td>
       <td>Browse to Docker app in browser</td>
       <td></td>
