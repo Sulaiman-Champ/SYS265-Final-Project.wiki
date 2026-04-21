@@ -63,7 +63,7 @@
       <td>Sulaiman</td>
       <td><a href="https://github.com/Sulaiman-Champ/SYS265-Final-Project/wiki/Creating-an-AD-security-group-called-linux%E2%80%90admins">linux-admins Documentation</a></td>
       <td>Login as linux-admins member, run sudo su</td>
-      <td><a href="https://drive.google.com/file/d/1IPdppCQXTiISUjAFDH0KN1nSgeUA5rM5/view">Test Video</a></td>
+      <td><a href="https://drive.google.com/file/d/1IPdppCQXTiISUjAFDH0KN1nSgeUA5rM5/view?usp=drive_link">Test Video</a></td>
       <td>Complete</td>
     </tr>
     <tr>
@@ -81,7 +81,7 @@
       <td>Sulaiman</td>
       <td><a href="https://github.com/Sulaiman-Champ/SYS265-Final-Project/wiki/Creating-a-Domain-Group-Policy-that-allows-W1---W2-to-remote-desktop-between-one-another">RDP GPO Documentation</a></td>
       <td>RDP from W1 to W2 and vice versa <code>mstsc /v:w02-ddc1</code> on W01-DDC1 & <code>mstsc /v:w01-ddc1</code> on W02-DDC1</td>
-      <td></td>
+      <td><a href="https://drive.google.com/file/d/12QjveM0Jdui1FL1bdbe1WZnaLqTrFzuk/view?usp=drive_link">Test Video</a></td>
       <td>Complete</td>
     </tr>
     <tr>
@@ -90,7 +90,7 @@
       <td>Sulaiman</td>
       <td><a href="https://github.com/Sulaiman-Champ/SYS265-Final-Project/wiki/Creating-a-Domain-Group-Policy-that-applies-corporate-wallpaper-to-W1---W2---MGMT1">Corporate Wallpaper GPO Documentation</a></td>
       <td>Login and verify wallpaper on each machine</td>
-      <td></td>
+      <td><a href="https://drive.google.com/file/d/12QjveM0Jdui1FL1bdbe1WZnaLqTrFzuk/view?usp=drive_link">Test Video</a></td>
       <td>Complete</td>
     </tr>
     <tr>
