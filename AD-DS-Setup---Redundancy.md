@@ -125,10 +125,6 @@ No errors in `dcdiag` confirms healthy replication.
  
 Redundant AD infrastructure using DC01-DDC1 and DC02-DDC1. One should be able to turn off DC01-DDC1 or DC02-DDC1 and still be able to manage AD and login via W1, W2, and MGMT1.
  
-### Derived Requirement 1.1 — Connectivity
- 
-W1, W2, and MGMT1 should be able to reach internet resources via FW1 by name and by IP address.
- 
 ### Test Procedure
  
 With both DC01-DDC1 and DC02-DDC1 running, confirm both DCs are healthy from MGMT1:
@@ -148,25 +144,53 @@ Get-ADUser -Filter * | Select-Object Name
  
 Bring DC01-DDC1 back online, then repeat with DC02-DDC1 offline to confirm DC01-DDC1 handles all requests alone.
  
-For requirement 1.1, run the following from W1, W2, and MGMT1:
+ 
+### Expected Results
+ 
+| # | Test | Expected |
+|---|---|---|
+| 1 | `repadmin /replsummary` | 0 failures |
+| 2 | Login to W1 with DC01-DDC1 offline | Login succeeds via DC02-DDC1 |
+| 3 | `nltest /dsgetdc` with DC01-DDC1 offline | Returns DC02-DDC1 |
+| 4 | Repeat tests 2–3 with DC02-DDC1 offline | Same results via DC01-DDC1 |
+ 
+---
+ 
+## RVTM — Requirement 5: Active Directory Infrastructure
+ 
+MGMT1, DC01-DDC1, DC02-DDC1, dfs1-ddc1, DFS2-DDC1, and all workstations must be joined to degenerates.local. At least one Linux system must also be domain joined.
+ 
+### Test Procedure
+ 
+From MGMT1, list all domain-joined computers and confirm all expected systems are present:
+ 
+```powershell
+Get-ADComputer -Filter * | Select-Object Name, DNSHostName | Sort-Object Name
+```
+ 
+Confirm each system individually:
+ 
+```powershell
+Get-ADComputer -Identity "DC01-DDC1"
+Get-ADComputer -Identity "DC02-DDC1"
+Get-ADComputer -Identity "dfs1-ddc1"
+Get-ADComputer -Identity "DFS2-DDC1"
+Get-ADComputer -Identity "MGMT1"
+Get-ADComputer -Identity "W01-DDC1"
+Get-ADComputer -Identity "W02-DDC1"
+```
+ 
+From each Windows workstation, confirm domain membership:
  
 ```cmd
-ping 8.8.8.8
-ping google.com
-nslookup degenerates.local
+systeminfo | findstr /B /C:"Domain"
+whoami
 ```
  
 ### Expected Results
  
 | # | Test | Expected |
 |---|---|---|
-| 1 | `dcdiag /test:replications` on both DCs | No errors |
-| 2 | `repadmin /replsummary` | 0 failures |
-| 3 | Login to W1 with DC01-DDC1 offline | Login succeeds via DC02-DDC1 |
-| 4 | `nltest /dsgetdc` with DC01-DDC1 offline | Returns DC02-DDC1 |
-| 5 | AD management from MGMT1 with DC01-DDC1 offline | `Get-ADUser` returns results |
-| 6 | Repeat tests 3–5 with DC02-DDC1 offline | Same results via DC01-DDC1 |
-| 1.1 | `ping 8.8.8.8` from W1, W2, MGMT1 | Reply received |
-| 1.1 | `ping google.com` from W1, W2, MGMT1 | Reply received — DNS resolving |
- 
----
+| 1 | `Get-ADComputer -Filter *` from MGMT1 | All systems listed — DCs, DFS, MGMT1, W1, W2, Util |
+| 2 | `whoami` on W1 | `degenerates\w1-user` |
+| 3 | `whoami` on W2 | `degenerates\w2-user` |
