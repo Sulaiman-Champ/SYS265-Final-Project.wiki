@@ -146,6 +146,7 @@ nltest /dsgetdc:degenerates.local
 Get-ADUser -Filter * | Select-Object Name
 ```
  > note: will not work unless both DC's are configured as DNS servers, such as one main and one alternate in adapter settings
+
 Bring DC01-DDC1 back online, then repeat with DC02-DDC1 offline to confirm DC01-DDC1 handles all requests alone.
  
  
