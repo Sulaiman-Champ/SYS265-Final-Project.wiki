@@ -20,7 +20,7 @@ The GROUP-LAN network operates on the `172.16.1.0/24` subnet, separated from the
 
 ## Networking Diagram
 
-![Networking Diagram](networking-diagram.png)
+![Networking Diagram](<img width="1453" height="1649" alt="image" src="https://github.com/user-attachments/assets/5fc61a67-9e19-49ec-be89-55b3b01b7346" />)
 
 ---
 
