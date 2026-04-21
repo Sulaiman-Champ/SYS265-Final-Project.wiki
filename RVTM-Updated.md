@@ -90,7 +90,7 @@
       <td>Sulaiman</td>
       <td><a href="https://github.com/Sulaiman-Champ/SYS265-Final-Project/wiki/Creating-a-Domain-Group-Policy-that-applies-corporate-wallpaper-to-W1---W2---MGMT1">Corporate Wallpaper GPO Documentation</a></td>
       <td>Login and verify wallpaper on each machine</td>
-      <td><a href="https://drive.google.com/file/d/12QjveM0Jdui1FL1bdbe1WZnaLqTrFzuk/view?usp=drive_link">Test Video</a></td>
+      <td><a href="https://drive.google.com/file/d/1izOwJ5y1CcIA3WJueDVLZgE2_D3e4QSZ/view?usp=drive_link">Test Video</a></td>
       <td>Complete</td>
     </tr>
     <tr>
