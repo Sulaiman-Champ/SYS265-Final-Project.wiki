@@ -178,7 +178,7 @@ From MGMT1, confirm the GPO exists, is enabled, and is linked to the correct OU:
  
 ```powershell
 Get-GPO -Name "DFS-ProfileRedirection"
-Get-GPLink -Target "OU=Workstation Users,DC=degenerates,DC=local"
+(Get-GPInheritance -Target "OU=Workstation Users,DC=degenerates,DC=local").GpoLinks
 ```
  
 Confirm profile and home directory paths are set correctly on both users:
