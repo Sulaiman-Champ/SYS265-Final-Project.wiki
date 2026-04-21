@@ -121,90 +121,52 @@ No errors in `dcdiag` confirms healthy replication.
 
 ---
  
-## Phase 5 — DNS Redundancy
+## RVTM — Requirement 1: Redundant AD Infrastructure
  
-AD-integrated DNS zones replicate automatically with AD, so DC02-DDC1 has DNS after promotion. Verify both DCs host the same zones:
+Redundant AD infrastructure using DC01-DDC1 and DC02-DDC1. One should be able to turn off DC01-DDC1 or DC02-DDC1 and still be able to manage AD and login via W1, W2, and MGMT1.
  
-```powershell
-Get-DnsServerZone -ComputerName DC01-DDC1
-Get-DnsServerZone -ComputerName DC02-DDC1
-```
+### Derived Requirement 1.1 — Connectivity
  
-Both should show `degenerates.local` as an `ActiveDirectory`-replication-scope zone. Update DHCP to hand out both DC IPs as DNS servers so clients fail over automatically — primary `172.16.1.12`, secondary `172.16.1.13`.
+W1, W2, and MGMT1 should be able to reach internet resources via FW1 by name and by IP address.
  
----
-
+### Test Procedure
  
-## Redundancy Testing and Validation
- 
-### Confirm Both DCs Are Operational
+With both DC01-DDC1 and DC02-DDC1 running, confirm both DCs are healthy from MGMT1:
  
 ```powershell
-Get-ADDomainController -Filter * | Select-Object Name, Site, IsGlobalCatalog, IsReadOnly, OperationMasterRoles
-dcdiag /test:replications /test:connectivity /test:dns /v
+Get-ADDomainController -Filter * | Select-Object Name, Site, IsGlobalCatalog
+dcdiag /test:replications /v
 repadmin /replsummary
 ```
  
-### Verify Replication Is in Sync
- 
-Create a test user on DC01-DDC1, force replication, and confirm it appears on DC02-DDC1:
- 
-```powershell
-New-ADUser -Name "TestRedundancy" -SamAccountName "testredundancy" -Enabled $false
-repadmin /syncall /AdeP
-Get-ADUser -Identity "testredundancy" -Server "DC02-DDC1"
-Remove-ADUser -Identity "testredundancy" -Confirm:$false
-```
- 
-### Simulate DC01-DDC1 Failure
- 
-Shut down DC01-DDC1, then from a domain-joined machine confirm DC02-DDC1 is handling authentication and DNS:
+Shut down DC01-DDC1. From W1, log in as `w1-user` — login must succeed. From MGMT1, confirm DC02-DDC1 is handling requests:
  
 ```powershell
 nltest /dsgetdc:degenerates.local
-whoami /fqdn
-nslookup degenerates.local 172.16.1.13
-Resolve-DnsName degenerates.local -Server 172.16.1.13
+Get-ADUser -Filter * | Select-Object Name
 ```
  
-After bringing DC01-DDC1 back online, confirm it rejoins replication cleanly:
+Bring DC01-DDC1 back online, then repeat with DC02-DDC1 offline to confirm DC01-DDC1 handles all requests alone.
  
-```powershell
-repadmin /showrepl
-dcdiag /test:replications /v
+For requirement 1.1, run the following from W1, W2, and MGMT1:
+ 
+```cmd
+ping 8.8.8.8
+ping google.com
+nslookup degenerates.local
 ```
  
-### Simulate DC02-DDC1 Failure
+### Expected Results
  
-Repeat with DC02-DDC1 offline, confirming DC01-DDC1 handles all requests alone:
+| # | Test | Expected | Result | Screenshot |
+|---|---|---|---|---|
+| 1 | `dcdiag /test:replications` on both DCs | No errors | | |
+| 2 | `repadmin /replsummary` | 0 failures | | |
+| 3 | Login to W1 with DC01-DDC1 offline | Login succeeds via DC02-DDC1 | | |
+| 4 | `nltest /dsgetdc` with DC01-DDC1 offline | Returns DC02-DDC1 | | |
+| 5 | AD management from MGMT1 with DC01-DDC1 offline | `Get-ADUser` returns results | | |
+| 6 | Repeat tests 3–5 with DC02-DDC1 offline | Same results via DC01-DDC1 | | |
+| 1.1 | `ping 8.8.8.8` from W1, W2, MGMT1 | Reply received | | |
+| 1.1 | `ping google.com` from W1, W2, MGMT1 | Reply received — DNS resolving | | |
  
-```powershell
-nltest /dsgetdc:degenerates.local
-nslookup degenerates.local 172.16.1.12
-Resolve-DnsName degenerates.local -Server 172.16.1.12
-```
- 
-### DNS Redundancy Validation
- 
-Confirm both DCs answer authoritatively and return identical SRV records:
- 
-```powershell
-nslookup degenerates.local 172.16.1.12
-nslookup degenerates.local 172.16.1.13
-nslookup -type=SRV _ldap._tcp.degenerates.local 172.16.1.12
-nslookup -type=SRV _ldap._tcp.degenerates.local 172.16.1.13
-```
- 
- 
-### Expected Results Summary
- 
-| Test | Pass condition |
-|---|---|
-| `dcdiag /test:replications` | No errors on either DC |
-| `repadmin /replsummary` | 0 failures, replication delta < 15 min |
-| Test user replicates | Object visible on DC02-DDC1 within seconds of syncall |
-| DC01-DDC1 offline | nltest returns DC02-DDC1, logins succeed |
-| DC02-DDC1 offline | nltest returns DC01-DDC1, logins succeed |
-| DNS on both DCs | Both return identical SRV and A records |
-| DC returns online | repadmin /showrepl shows 0 failures after resync |
- 
+---
