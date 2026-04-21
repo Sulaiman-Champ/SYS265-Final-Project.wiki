@@ -1,4 +1,4 @@
-<img width="1453" height="1649" alt="image" src="https://github.com/user-attachments/assets/84c4bb50-c36f-43bc-b66b-ffbf608a8211" />
+<img width="1552" height="1649" alt="image" src="https://github.com/user-attachments/assets/a2d4cb00-dcfe-4006-aada-a9bc2852e9f2" />
 
 @startuml
 skinparam backgroundColor #FEFEFE
@@ -38,8 +38,8 @@ package "ddc1-LAN 172.16.1.0/24" as LAN #F5F5F5 {
     node "DFS2\nWin Server 2022\n172.16.1.122" as DFS2
   }
   package "Infrastructure Servers" as infra_group #F3E5F5 {
-    node "Docker\nUbuntu · 172.16.1.5\nWiki App (non-WordPress)" as DOCKER
-    node "Util\nUbuntu · 172.16.1.15\nDomain joined · linux-admins sudo" as UTIL
+    node "Docker\nUbuntu · 172.16.1.5\nWiki App (Grav)" as DOCKER
+    node "Util\nUbuntu · 172.16.1.15\nDomain joined · members of linux-admins can sudo to root" as UTIL
   }
   package "Management Systems" as mgmt_group #EFEBE9 {
     node "MGMT1\nWin Server 2022\n172.16.1.14\nCorporate Wallpaper GPO" as MGMT1
