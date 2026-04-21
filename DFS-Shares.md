@@ -168,33 +168,62 @@ Confirm `DFS-ProfileRedirection` appears under Applied Group Policy Objects and 
  
 ---
  
-## RVTM — Requirement 10
+## RVTM — Requirement 10: DFS-Based Profiles via Group Policy
  
-| Requirement | Description | Documentation | Test | Result |
-|---|---|---|---|---|
-| 10 | Domain GPO moves W1 and W2 user profiles and home directories to a DFS share | This page | See test below | Pass |
+Create a Domain Group Policy that moves W1 and W2 user profiles and home directories to a DFS share.
  
-### Test procedure
+### Test Procedure
  
-1. Log into W1 as `w1-user` and W2 as `w2-user`
-2. Run `gpresult /r /scope:user` on each — confirm `DFS-ProfileRedirection` is listed under Applied Group Policy Objects
-3. Confirm Roaming Profile shows `\\degenerates.local\Profiles\<username>.V6`
-4. Confirm H: drive is mapped and points to `\\degenerates.local\HomeDirectories\<username>`
-5. Create a test file on H: and verify it appears on the DFS share from MGMT1:
+From MGMT1, confirm the GPO exists, is enabled, and is linked to the correct OU:
+ 
+```powershell
+Get-GPO -Name "DFS-ProfileRedirection"
+Get-GPLink -Target "OU=Workstation Users,DC=degenerates,DC=local"
+```
+ 
+Confirm profile and home directory paths are set correctly on both users:
+ 
+```powershell
+Get-ADUser -Filter * -SearchBase "OU=Workstation Users,DC=degenerates,DC=local" `
+  -Properties ProfilePath, HomeDirectory, HomeDrive | `
+  Select-Object Name, ProfilePath, HomeDirectory, HomeDrive
+```
+ 
+Log into W1 as `w1-user` and W2 as `w2-user`. On each machine, force a policy update and confirm the GPO is applied:
+ 
+```cmd
+gpupdate /force
+gpresult /r /scope:user
+```
+ 
+Confirm the H: drive is mapped:
+ 
+```powershell
+Get-PSDrive H
+```
+ 
+Write a test file to H: and confirm it appears on the DFS share from MGMT1:
+ 
+```cmd
+echo "DFS test" > H:\test.txt
+```
+ 
 ```powershell
 Get-ChildItem "\\degenerates.local\HomeDirectories\w1-user"
 Get-ChildItem "\\degenerates.local\HomeDirectories\w2-user"
 ```
  
-### Expected results
+Confirm DFS replication by checking the file also appears on DFS2-DDC1:
  
-| Test | Expected | Actual |
+```powershell
+Get-ChildItem "\\DFS2-DDC1\HomeDirectories$\w1-user"
+```
+ 
+### Expected Results
+ 
+| # | Test | Expected |
 |---|---|---|
-| `DFS-ProfileRedirection` in Applied GPOs on W1 | Yes | <!-- fill in --> |
-| `DFS-ProfileRedirection` in Applied GPOs on W2 | Yes | <!-- fill in --> |
-| Roaming Profile path on W1 | `\\degenerates.local\Profiles\w1-user.V6` | <!-- fill in --> |
-| Roaming Profile path on W2 | `\\degenerates.local\Profiles\w2-user.V6` | <!-- fill in --> |
-| H: drive mapped on W1 | `\\degenerates.local\HomeDirectories\w1-user` | <!-- fill in --> |
-| H: drive mapped on W2 | `\\degenerates.local\HomeDirectories\w2-user` | <!-- fill in --> |
-| Test file visible on DFS share from MGMT1 | File present in HomeDirectories share | <!-- fill in --> |
- 
+| 1 | `gpresult /r` on W1 as w1-user | DFS-ProfileRedirection listed, Roaming Profile path shown |
+| 2 | `gpresult /r` on W2 as w2-user | DFS-ProfileRedirection listed, Roaming Profile path shown |
+| 3 | H: drive visible on W1 and W2 | Maps to `\\degenerates.local\HomeDirectories\<username>` |
+| 4 | Test file written to H: visible on DFS share from MGMT1 | `test.txt` present in HomeDirectories share |
