@@ -130,9 +130,13 @@ Redundant AD infrastructure using DC01-DDC1 and DC02-DDC1. One should be able to
 With both DC01-DDC1 and DC02-DDC1 running, confirm both DCs are healthy from MGMT1:
  
 ```powershell
-Get-ADDomainController -Filter * | Select-Object Name, Site, IsGlobalCatalog
-dcdiag /test:replications /v
+Get-ADDomainController -Filter * | Select-Object Name, Site, IsGlobalCatalo
 repadmin /replsummary
+```
+
+And from DC01-DDC1:
+```
+dcdiag /test:replications /v /e
 ```
  
 Shut down DC01-DDC1. From W1, log in as `w1-user` — login must succeed. From MGMT1, confirm DC02-DDC1 is handling requests:
