@@ -63,7 +63,7 @@
       <td>Sulaiman</td>
       <td><a href="https://github.com/Sulaiman-Champ/SYS265-Final-Project/wiki/Creating-an-AD-security-group-called-linux%E2%80%90admins">linux-admins Documentation</a></td>
       <td>Login as linux-admins member, run sudo su</td>
-      <td></td>
+      <td><a href="https://drive.google.com/file/d/1IPdppCQXTiISUjAFDH0KN1nSgeUA5rM5/view">Test Video</a></td>
       <td>Complete</td>
     </tr>
     <tr>
