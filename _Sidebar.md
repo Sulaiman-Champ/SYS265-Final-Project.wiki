@@ -24,6 +24,7 @@
 <ul>
   <li><a href="/Sulaiman-Champ/SYS265-Final-Project/wiki/Util-Config">Util Config</a></li>
   <li><a href="/Sulaiman-Champ/SYS265-Final-Project/wiki/DFS-Shares">File Server Config</a></li>
+  <li><a href="https://drive.google.com/file/d/1VabrZ1syLwFjiI03tFiPc_t9sVA4F01n/view?usp=sharing">File Server Proof Video</a></li>
   <li><a href="/Sulaiman-Champ/SYS265-Final-Project/wiki/Docker">Docker Config</a></li>  
   <li><a href="https://drive.google.com/file/d/1tJaXUYo1ak4WWoMEVqQ1cuM2ARmXnthY/view?usp=sharing">Docker Proof Video</a></li>
   <li><a href="/Sulaiman-Champ/SYS265-Final-Project/wiki/Creating-an-AD-security-group-called-linux‐admins">Linux Admins Docs</a></li>
