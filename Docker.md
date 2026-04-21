@@ -1,16 +1,20 @@
-## Configuration
-
-The new VM on your system will be CLI Ubuntu, so new commands will be required to do things we have done previously
-
-You will need to figure out how to:
-* use netplan to configure a static IP address using /etc/neplan/00-installer-config.yaml
-* update cloud.cfg to save the new hostname
-* update hostname, host file
-
-### Netplan:
-1. ubuntu uses a yaml config file for IP routing, so by navigating to /etc/netplan/
-2. when in the directory, run ls to view the name of the config file
-3. use sudo vim to edit the file with yaml formatting to add configuration for the interface your VM has
+# Docker CMS — Build Guide
+ 
+Ubuntu Server 22.04 CLI, no GUI. Host: `docker01-ddc1` (`172.16.1.5`) — Dockerized Grav CMS accessible at `http://172.16.1.5:8080`.
+ 
+---
+ 
+## Phase 1 — Static IP Configuration
+ 
+Navigate to the netplan configuration directory and list the config file present:
+ 
+```bash
+cd /etc/netplan
+ls
+```
+ 
+Open the config file with sudo vim and replace its contents with the following yaml, substituting `ens18` with your actual interface name if different:
+ 
 ```yaml
 network:
     ethernets:
@@ -22,93 +26,257 @@ network:
             - to: default
               via: 172.16.1.2
           nameservers:
-            addresses: 
+            addresses:
               - 172.16.1.12
               - 172.16.1.13
             search:
               - degenerates.local
 ```
-4. Using sudo netplan apply you can lock in your configuration
-
-### Hostname (cloud.cfg, hostname, host file)
-1. Navigate to /etc/cloud 
-2. Using sudo vim cloud.cfg edit the configuration file to preserve hostname
-3. cd .. and ls
-4. seeing the file hostname, sudo vim and change the one line in the file to docker01-logan
-5. do the same for the hosts file
-
-### Misc Configuration Pre Lab stuff
-* DNS records
-* Named sudo user
-> same as rocky except different user groups, use ID on admin account to figure it out (sudo group 27)
-* Disable remote root SSH
-
-### Docker Install
-
-#### Step 1 — Installing Docker
-
+ 
+Apply the configuration:
+ 
+```bash
+sudo netplan apply
+```
+ 
+Verify the address is applied and the gateway is reachable:
+ 
+```bash
+ip a
+ping 172.16.1.2
+```
+ 
+---
+ 
+## Phase 2 — Hostname Configuration
+ 
+### cloud.cfg
+ 
+Navigate to `/etc/cloud` and open `cloud.cfg` with sudo vim. Find the `preserve_hostname` line and set it to `true` so cloud-init does not reset the hostname on reboot:
+ 
+```yaml
+preserve_hostname: true
+```
+ 
+### Hostname and Hosts File
+ 
+Set the system hostname:
+ 
+```bash
+sudo vim /etc/hostname
+```
+ 
+Replace the contents with:
+ 
+```
+docker01-ddc1
+```
+ 
+Open the hosts file and update the 127.0.1.1 line to match:
+ 
+```bash
+sudo vim /etc/hosts
+```
+ 
+```
+127.0.0.1   localhost
+127.0.1.1   docker01-ddc1
+```
+ 
+Reboot for all changes to take effect:
+ 
+```bash
+sudo reboot
+```
+ 
+After reboot, confirm the hostname is set correctly:
+ 
+```bash
+hostname
+```
+ 
+---
+ 
+## Phase 3 — Miscellaneous Pre-Configuration
+ 
+### DNS Records
+ 
+Add an A record for `docker01-ddc1` pointing to `172.16.1.5` on DC01-DDC1:
+ 
+```powershell
+Add-DnsServerResourceRecordA -Name "docker01-ddc1" -ZoneName "degenerates.local" -IPv4Address "172.16.1.5"
+```
+ 
+Verify resolution from the domain:
+ 
+```powershell
+Resolve-DnsName docker01-ddc1.degenerates.local
+```
+ 
+### Named Sudo User
+ 
+Check the sudo group ID on the Ubuntu host to confirm it is group 27:
+ 
+```bash
+id
+getent group sudo
+```
+ 
+Create a named admin user and add them to the sudo group:
+ 
+```bash
+sudo useradd -m -G sudo -s /bin/bash <username>
+sudo passwd <username>
+```
+ 
+Confirm group membership:
+ 
+```bash
+groups <username>
+```
+ 
+### Disable Remote Root SSH
+ 
+Open the SSH daemon config:
+ 
+```bash
+sudo vim /etc/ssh/sshd_config
+```
+ 
+Set the following line:
+ 
+```
+PermitRootLogin no
+```
+ 
+Restart SSH to apply:
+ 
+```bash
+sudo systemctl restart ssh
+```
+ 
+---
+ 
+## Phase 4 — Docker Installation
+ 
+### Install Dependencies
+ 
 Update existing packages:
+ 
 ```bash
 sudo apt update
 ```
-
+ 
 Install prerequisite packages:
+ 
 ```bash
 sudo apt install apt-transport-https ca-certificates curl software-properties-common
 ```
-
+ 
 Add Docker's official GPG key:
+ 
 ```bash
 curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
 ```
-
-Add Docker repository to APT sources:
+ 
+Add the Docker repository to APT sources:
+ 
 ```bash
 sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu focal stable"
 ```
-
-Verify installation source:
+ 
+Verify the installation source is set to the Docker repository:
+ 
 ```bash
 apt-cache policy docker-ce
 ```
-
+ 
 Install Docker:
+ 
 ```bash
 sudo apt install docker-ce
 ```
-
-Check Docker status:
+ 
+Confirm Docker is running:
+ 
 ```bash
 sudo systemctl status docker
 ```
-
-#### Step 2 — Executing Docker Without Sudo (Optional)
-
+ 
+<img width="1217" height="252" alt="{9F1375FD-0FD2-4AF0-B30B-E6B749394851}" src="https://github.com/user-attachments/assets/84de5edf-10e3-4362-b5af-8c072db817f1" />
+ 
+### Run Docker Without Sudo
+ 
 Add your user to the docker group:
+ 
 ```bash
 sudo usermod -aG docker ${USER}
 ```
-
-Apply group membership (log out and back in, or run):
+ 
+Apply the new group membership without logging out:
+ 
 ```bash
 su - ${USER}
 ```
-
-Verify group membership:
+ 
+Confirm the docker group is present:
+ 
 ```bash
 groups
 ```
-
-#### Step 3 - Launching Grav
-
-```
-# Pull and run
+ 
+---
+ 
+## Phase 5 — Deploy Grav CMS
+ 
+Pull the Grav image and start the container, binding port 8080 on the host to port 80 in the container with a persistent volume:
+ 
+```bash
 docker run -d -p 8080:80 -v grav_site:/var/www/html getgrav/grav
-
-# Open browser
-open http://172.16.1.5:8080
 ```
-
-From there, use create an admin account and customize your homepage as needed
-
+ 
+Confirm the container is running:
+ 
+```bash
+docker ps
+```
+ 
+<img width="1212" height="76" alt="{A4707269-5FAD-4DAB-8DBD-5342D1AD4C52}" src="https://github.com/user-attachments/assets/be26d498-4e73-4f8c-b175-731f1db6edbc" />
+ 
+Grav is now accessible in a browser at:
+ 
+```
+http://172.16.1.5:8080
+```
+ 
+Navigate to the admin panel, create an admin account, and configure the homepage. The `home.md` page content can be placed at `user/pages/01.home/home.md` inside the container volume.
+ 
+To copy a local markdown file into the running container:
+ 
+```bash
+docker cp home.md $(docker ps -q):/var/www/html/user/pages/01.home/home.md
+```
+ 
 <img width="1272" height="708" alt="{F2E9FD2D-F6E2-4E6E-A232-13D14BD46969}" src="https://github.com/user-attachments/assets/2fe0410c-88ef-4223-9f8f-3756310a116e" />
+ 
+---
+ 
+## Verification
+ 
+Confirm the full stack is working from W1 or MGMT1:
+ 
+```bash
+curl http://172.16.1.5:8080
+```
+ 
+A valid HTML response confirms the container is serving correctly. Opening the URL in a browser should display the Grav homepage.
+ 
+| Test | Expected |
+|---|---|
+| `docker ps` on host | Grav container listed and Up |
+| `curl http://172.16.1.5:8080` | HTML response returned |
+| Browser access from W1 | Grav homepage loads |
+| `hostname` on host | `docker01-ddc1` |
+| `ping degenerates.local` from host | Resolves via 172.16.1.12 or .13 |
+| Root SSH login attempt | Rejected — Permission denied |
+
