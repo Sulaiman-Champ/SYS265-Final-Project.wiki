@@ -96,7 +96,7 @@
     <tr>
       <td>10</td>
       <td>GPO - W1 and W2 profiles and home directories moved to DFS share</td>
-      <td></td>
+      <td>Logan</td>
       <td></td>
       <td>Login as domain user, verify profile stored on DFS</td>
       <td></td>
