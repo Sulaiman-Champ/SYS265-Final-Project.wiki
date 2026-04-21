@@ -18,7 +18,7 @@
       <td>Logan</td>
       <td><a href="https://github.com/Sulaiman-Champ/SYS265-Final-Project/wiki/AD-DS-Setup---Redundancy">AD DS Setup & Redundancy Documentation</a></td>
       <td>Shut down DC1/DC2 one at a time, verify login still works</td>
-      <td></td>
+      <td><a href="https://drive.google.com/file/d/1ZxvKFfakUpNtaJcm37ktRLtPfbHU_Fow/view?usp=sharing">Test Video</td>
       <td>Complete</td>
     </tr>
     <tr>
@@ -54,7 +54,7 @@
       <td>Milo, Logan, and Sulaiman</td>
       <td><a href="https://github.com/Sulaiman-Champ/SYS265-Final-Project/wiki/All-Windows-systems-and-at-least-1-Linux-system-joined-to-degenerates.local-domain">All Systems Joined to Domain</a></td>
       <td>Run Get-ADComputer -Filter * on DC1</td>
-      <td></td>
+      <td><a href="https://drive.google.com/file/d/1DjdXn12VJFZFcRGaep1JOmk6GO35_nBr/view?usp=sharing">Test Video</td>
       <td>Complete</td>
     </tr>
     <tr>
@@ -70,10 +70,10 @@
       <td>7</td>
       <td>Docker installed with wiki/app of choice (NOT WordPress)</td>
       <td>Logan</td>
-      <td></td>
+      <td><a href="https://github.com/Sulaiman-Champ/SYS265-Final-Project/wiki/Docker">Docker Documentation</td>
       <td>Browse to Docker app in browser</td>
-      <td></td>
-      <td>In Progress</td>
+      <td><a href="https://drive.google.com/file/d/1tJaXUYo1ak4WWoMEVqQ1cuM2ARmXnthY/view?usp=sharing">Test Video</td>
+      <td>Complete</td>
     </tr>
     <tr>
       <td>8</td>
@@ -97,10 +97,10 @@
       <td>10</td>
       <td>GPO - W1 and W2 profiles and home directories moved to DFS share</td>
       <td>Logan</td>
-      <td></td>
+      <td><a href="https://github.com/Sulaiman-Champ/SYS265-Final-Project/wiki/DFS-Shares">DFS Documentation</td>
       <td>Login as domain user, verify profile stored on DFS</td>
-      <td></td>
-      <td>In Progress</td>
+      <td><a href="https://drive.google.com/file/d/1VabrZ1syLwFjiI03tFiPc_t9sVA4F01n/view?usp=sharing">Test Video</td>
+      <td>Complete</td>
     </tr>
     <tr>
       <td>11</td>
