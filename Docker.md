@@ -261,22 +261,37 @@ docker cp home.md $(docker ps -q):/var/www/html/user/pages/01.home/home.md
  
 ---
  
-## Verification
+## RVTM — Requirement 7: Docker CMS
  
-Confirm the full stack is working from W1 or MGMT1:
+Install Docker and a wiki or application of choice on the Docker host. WordPress is not permitted.
+ 
+### Test Procedure
+ 
+From the Docker host, confirm Docker is installed and the container is running:
  
 ```bash
-curl http://172.16.1.5:8080
+docker --version
+systemctl status docker
+docker ps
 ```
  
-A valid HTML response confirms the container is serving correctly. Opening the URL in a browser should display the Grav homepage.
+Confirm the image in use is not WordPress:
  
-| Test | Expected |
-|---|---|
-| `docker ps` on host | Grav container listed and Up |
-| `curl http://172.16.1.5:8080` | HTML response returned |
-| Browser access from W1 | Grav homepage loads |
-| `hostname` on host | `docker01-ddc1` |
-| `ping degenerates.local` from host | Resolves via 172.16.1.12 or .13 |
-| Root SSH login attempt | Rejected — Permission denied |
-
+```bash
+docker inspect $(docker ps -q) | grep Image
+```
+ 
+From W1, W2, or MGMT1, confirm the CMS is reachable in a browser at `http://172.16.1.5:8080`, or confirm from the command line:
+ 
+```bash
+curl -I http://172.16.1.5:8080
+```
+ 
+### Expected Results
+ 
+| # | Test | Expected |
+|---|---|---|
+| 1 | `docker ps` on host | Grav container listed and Up |
+| 2 | Browser access from W1 | Page loads at `http://172.16.1.5:8080` |
+| 3 | Image is not WordPress | `docker inspect` confirms Grav image |
+ 
