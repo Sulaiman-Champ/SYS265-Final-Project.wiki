@@ -158,15 +158,15 @@ nslookup degenerates.local
  
 ### Expected Results
  
-| # | Test | Expected | Result | Screenshot |
-|---|---|---|---|---|
-| 1 | `dcdiag /test:replications` on both DCs | No errors | | |
-| 2 | `repadmin /replsummary` | 0 failures | | |
-| 3 | Login to W1 with DC01-DDC1 offline | Login succeeds via DC02-DDC1 | | |
-| 4 | `nltest /dsgetdc` with DC01-DDC1 offline | Returns DC02-DDC1 | | |
-| 5 | AD management from MGMT1 with DC01-DDC1 offline | `Get-ADUser` returns results | | |
-| 6 | Repeat tests 3–5 with DC02-DDC1 offline | Same results via DC01-DDC1 | | |
-| 1.1 | `ping 8.8.8.8` from W1, W2, MGMT1 | Reply received | | |
-| 1.1 | `ping google.com` from W1, W2, MGMT1 | Reply received — DNS resolving | | |
+| # | Test | Expected |
+|---|---|---|
+| 1 | `dcdiag /test:replications` on both DCs | No errors |
+| 2 | `repadmin /replsummary` | 0 failures |
+| 3 | Login to W1 with DC01-DDC1 offline | Login succeeds via DC02-DDC1 |
+| 4 | `nltest /dsgetdc` with DC01-DDC1 offline | Returns DC02-DDC1 |
+| 5 | AD management from MGMT1 with DC01-DDC1 offline | `Get-ADUser` returns results |
+| 6 | Repeat tests 3–5 with DC02-DDC1 offline | Same results via DC01-DDC1 |
+| 1.1 | `ping 8.8.8.8` from W1, W2, MGMT1 | Reply received |
+| 1.1 | `ping google.com` from W1, W2, MGMT1 | Reply received — DNS resolving |
  
 ---
