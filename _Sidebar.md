@@ -22,6 +22,7 @@
 </ul>
 <h2>Final</h2>
 <ul>
+  <li><a href="https://drive.google.com/file/d/1iloO8yNoiCiGD8gzNvBvVJvKfUkfwNeY/view?usp=sharing">Final Milestone Video</a></li>
   <li><a href="/Sulaiman-Champ/SYS265-Final-Project/wiki/Milestone-03-Diagram">Milestone 03 Diagram</a></li>
   <li><a href="/Sulaiman-Champ/SYS265-Final-Project/wiki/Util-Config">Util Config</a></li>
   <li><a href="/Sulaiman-Champ/SYS265-Final-Project/wiki/DFS-Shares">File Server Config</a></li>
