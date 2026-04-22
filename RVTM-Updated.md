@@ -34,7 +34,7 @@
       <td>3</td>
       <td>MGMT2 Ansible controls entire domain except Windows WKS and FW</td>
       <td>Milo</td>
-      <td></td>
+      <td><a href="https://github.com/Sulaiman-Champ/SYS265-Final-Project/wiki/MGMT02"> Mgmt01 Notes</a> </td>
       <td>Run interactive commands against all Linux nodes</td>
       <td><a href="https://drive.google.com/file/d/1UguEJv3Qd3Mt-Q_rJ0BmJjDWUuQG_8LJ/view?usp=sharing">Test Video</a></td>
       <td>In Progress</td>
@@ -43,7 +43,7 @@
       <td>4</td>
       <td>Util provisioned with new app via MGMT2 and Ansible playbook</td>
       <td>Milo</td>
-      <td></td>
+      <td><a href="https://github.com/Sulaiman-Champ/SYS265-Final-Project/tree/main/ansible/prometheus">Prometheus Scripts</a></td>
       <td>Run playbook, verify app installed on Util</td>
       <td><a href="https://drive.google.com/file/d/1Lw689RPzxR4qMmRnW6znAuAz0XhtNuo3/view?usp=sharing">Test Video</a></td>
       <td>Complete</td>
@@ -106,7 +106,7 @@
       <td>11</td>
       <td>Ansible installs an apt-package</td>
       <td>Milo</td>
-      <td></td>
+      <td><a href="https://github.com/Sulaiman-Champ/SYS265-Final-Project/blob/main/ansible/installs/apt_install.yml">Annotated Playbook</a></td>
       <td>Run playbook, verify package installed on Ubuntu system</td>
       <td><a href="https://drive.google.com/file/d/1b97PKj90eUg-nKmdJ_NR43t9hy0-mgSA/view?usp=sharing">Test Video</a></td>
       <td>Done</td>
@@ -115,7 +115,7 @@
       <td>12</td>
       <td>Ansible installs a new YUM package</td>
       <td>Milo</td>
-      <td></td>
+      <td><a href=""> </a></td>
       <td>N/A</td>
       <td></td>
       <td>Invalid Request</td>
@@ -124,7 +124,7 @@
       <td>13</td>
       <td>Ansible adds a new Linux local user (SSH or password)</td>
       <td>Milo</td>
-      <td></td>
+      <td><a href="https://github.com/Sulaiman-Champ/SYS265-Final-Project/blob/main/ansible/installs/add_user.yml">Annotated Playbook</a></td>
       <td>Run playbook, SSH into system as new user</td>
       <td><a href="https://drive.google.com/file/d/1y-U4-MY4O7gYGX6FFbqcAO7LYMqvtlWm/view?usp=sharing">Test Video</a></td>
       <td>Complete</td>
@@ -133,8 +133,8 @@
       <td>14</td>
       <td>Ansible adds a new Windows domain user</td>
       <td>Milo</td>
-      <td></td>
-      <td>Run playbook, verify user in AD with Get-ADUser</td>
+      <td><a href="https://github.com/Sulaiman-Champ/SYS265-Final-Project/blob/main/ansible/windows/dom_user.yml">Annotated Playbook</a></td>
+      <td>Run the playbook and verify user in AD with Get-ADUser</td>
       <td><a href="https://drive.google.com/file/d/1rorVDLPweHijGB7gsr8uT349MujmcmEs/view?usp=sharing">Test Video</a></td>
       <td>Complete</td>
     </tr>
