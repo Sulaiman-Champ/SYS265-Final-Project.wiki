@@ -27,7 +27,7 @@
       <td>Milo</td>
       <td><a href="https://github.com/Sulaiman-Champ/SYS265-Final-Project/wiki/DHCP01-&-DHCP02-Docs">DHCP01 & DHCP02 Documentation</a></td>
       <td>Turn off DHCP1 or 2, run release/renew on W1</td>
-      <td></td>
+      <td><a href="https://drive.google.com/file/d/14DcCgRtRrfxzTj7YeiISpjNi42AjXnWx/view?usp=sharing">Test Video</a></td>
       <td>Complete</td>
     </tr>
     <tr>
@@ -36,7 +36,7 @@
       <td>Milo</td>
       <td></td>
       <td>Run interactive commands against all Linux nodes</td>
-      <td></td>
+      <td><a href="https://drive.google.com/file/d/1UguEJv3Qd3Mt-Q_rJ0BmJjDWUuQG_8LJ/view?usp=sharing">Test Video</a></td>
       <td>In Progress</td>
     </tr>
     <tr>
@@ -45,7 +45,7 @@
       <td>Milo</td>
       <td></td>
       <td>Run playbook, verify app installed on Util</td>
-      <td></td>
+      <td><a href="https://drive.google.com/file/d/1Lw689RPzxR4qMmRnW6znAuAz0XhtNuo3/view?usp=sharing">Test Video</a></td>
       <td>Complete</td>
     </tr>
     <tr>
@@ -108,7 +108,7 @@
       <td>Milo</td>
       <td></td>
       <td>Run playbook, verify package installed on Ubuntu system</td>
-      <td></td>
+      <td><a href="https://drive.google.com/file/d/1b97PKj90eUg-nKmdJ_NR43t9hy0-mgSA/view?usp=sharing">Test Video</a></td>
       <td>Done</td>
     </tr>
     <tr>
@@ -126,7 +126,7 @@
       <td>Milo</td>
       <td></td>
       <td>Run playbook, SSH into system as new user</td>
-      <td></td>
+      <td><a href="https://drive.google.com/file/d/1y-U4-MY4O7gYGX6FFbqcAO7LYMqvtlWm/view?usp=sharing">Test Video</a></td>
       <td>Complete</td>
     </tr>
     <tr>
@@ -135,7 +135,7 @@
       <td>Milo</td>
       <td></td>
       <td>Run playbook, verify user in AD with Get-ADUser</td>
-      <td></td>
+      <td><a href="https://drive.google.com/file/d/1rorVDLPweHijGB7gsr8uT349MujmcmEs/view?usp=sharing">Test Video</a></td>
       <td>Complete</td>
     </tr>
   </tbody>
