@@ -37,7 +37,7 @@
       <td><a href="https://github.com/Sulaiman-Champ/SYS265-Final-Project/wiki/MGMT02"> Mgmt01 Notes</a> </td>
       <td>Run interactive commands against all Linux nodes</td>
       <td><a href="https://drive.google.com/file/d/1UguEJv3Qd3Mt-Q_rJ0BmJjDWUuQG_8LJ/view?usp=sharing">Test Video</a></td>
-      <td>In Progress</td>
+      <td>Complete</td>
     </tr>
     <tr>
       <td>4</td>
@@ -109,13 +109,13 @@
       <td><a href="https://github.com/Sulaiman-Champ/SYS265-Final-Project/blob/main/ansible/installs/apt_install.yml">Annotated Playbook</a></td>
       <td>Run playbook, verify package installed on Ubuntu system</td>
       <td><a href="https://drive.google.com/file/d/1b97PKj90eUg-nKmdJ_NR43t9hy0-mgSA/view?usp=sharing">Test Video</a></td>
-      <td>Done</td>
+      <td>Complete</td>
     </tr>
     <tr>
       <td>12</td>
       <td>Ansible installs a new YUM package</td>
       <td>Milo</td>
-      <td><a href=""> </a></td>
+      <td><a href="https://github.com/Sulaiman-Champ/SYS265-Final-Project/wiki/Invalid-YUM-Request"> Explaination </a></td>
       <td>N/A</td>
       <td></td>
       <td>Invalid Request</td>
