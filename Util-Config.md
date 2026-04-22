@@ -1,6 +1,5 @@
 <html>
 <body>
-<!--StartFragment--><html><head></head><body><h1>Util</h1>
 <p>Util is an internal management box running on the <code>degenerates.local</code> domain, reachable at <code>172.16.1.15</code>. It serves as the central point of control for infrastructure automation and observability within the environment. Administrative access for Ansible-based automation is provided through the <code>deployer</code> user account, which is used to manage configuration and provisioning tasks across the fleet.</p>
 <p>The primary services hosted on Util are Prometheus and Node Exporter, which together provide infrastructure-wide metrics collection and monitoring.</p>
 <hr>
@@ -8,7 +7,7 @@
 
 Property | Value
 -- | --
-Hostname | util
+Hostname | util-ddc1
 IP Address | 172.16.1.15
 Domain | degenerates.local
 OS | Ubuntu
