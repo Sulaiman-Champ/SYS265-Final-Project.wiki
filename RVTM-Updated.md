@@ -113,6 +113,15 @@
     </tr>
     <tr>
       <td>12</td>
+      <td>Ansible installs a new YUM package</td>
+      <td>Milo</td>
+      <td></td>
+      <td>N/A</td>
+      <td></td>
+      <td>Invalid Request</td>
+    </tr>
+    <tr>
+      <td>13</td>
       <td>Ansible adds a new Linux local user (SSH or password)</td>
       <td>Milo</td>
       <td></td>
@@ -121,7 +130,7 @@
       <td>Complete</td>
     </tr>
     <tr>
-      <td>13</td>
+      <td>14</td>
       <td>Ansible adds a new Windows domain user</td>
       <td>Milo</td>
       <td></td>
