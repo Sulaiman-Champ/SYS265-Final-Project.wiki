@@ -1,1 +1,0 @@
-Explain why utilzing YUM to install a package with ansible on a modern ubuntu box is a bad idea in a buissness profesisonal way. 
