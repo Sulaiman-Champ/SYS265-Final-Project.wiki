@@ -15,8 +15,28 @@ Alternate DNS server: 172.16.1.13
 ```
 
 ---
+## Phase 2 - Domain Joining
 
-## Phase 2 - Tools on the box
+<p>We joined the domain through the Windows GUI using the following steps:</p>
+<ol>
+  <li>Open <strong>Settings</strong></li>
+  <li>Navigate to <strong>System &rarr; About</strong></li>
+  <li>Click <strong>Domain or workgroup</strong></li>
+  <li>Click <strong>Change</strong></li>
+  <li>Select <strong>Domain</strong> and type: <code>degenerates.local</code></li>
+  <li>Click <strong>OK</strong></li>
+  <li>Enter domain credentials when prompted:
+    <ul>
+      <li>Username: <code>administrator</code></li>
+      <li>Password: (domain admin password)</li>
+    </ul>
+  </li>
+  <li>Click <strong>OK</strong> and restart the machine when prompted</li>
+</ol>
+
+<hr>
+
+## Phase 3 - Tools on the box
 
 Since Management 01 is a management box to manage other servers in the Active Directory environment, as such it needs specific features and roles to do so. This is a documentation of all on the machine.
 
