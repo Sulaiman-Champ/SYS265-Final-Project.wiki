@@ -3,6 +3,7 @@
   <li><a href="/Sulaiman-Champ/SYS265-Final-Project/wiki/Milestone-01-Diagram">Milestone 01 Diagram</a></li>
   <li><a href="/Sulaiman-Champ/SYS265-Final-Project/wiki/Firewall-Setup">Firewall Setup</a></li>
   <li><a href="/Sulaiman-Champ/SYS265-Final-Project/wiki/AD-DS-Setup---Redundancy">AD DS Setup Redundancy</a></li>
+  <li><a href="/Sulaiman-Champ/SYS265-Final-Project/wiki/MGMT01">MGMT 01</a></li>
   <li><a href="https://drive.google.com/file/d/1ZxvKFfakUpNtaJcm37ktRLtPfbHU_Fow/view?usp=sharing">AD DS Redundancy Proof Video</a></li>
   <li><a href="/Sulaiman-Champ/SYS265-Final-Project/wiki/Joining-W01-&-W02-to-AD">Joining W01 & W02 to AD</a></li>
   <li><a href="https://drive.google.com/file/d/14_oaJToXJ00npLrj1-Dt3aIu47hgRrXh/view?usp=sharing">Milestone One Video</a></li>
