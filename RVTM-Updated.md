@@ -34,7 +34,7 @@
       <td>3</td>
       <td>MGMT2 Ansible controls entire domain except Windows WKS and FW</td>
       <td>Milo</td>
-      <td><a href="https://github.com/Sulaiman-Champ/SYS265-Final-Project/wiki/MGMT02"> Mgmt01 Notes</a> </td>
+      <td><a href="https://github.com/Sulaiman-Champ/SYS265-Final-Project/wiki/MGMT02"> Mgmt02 Notes</a> </td>
       <td>Run interactive commands against all Linux nodes</td>
       <td><a href="https://drive.google.com/file/d/1UguEJv3Qd3Mt-Q_rJ0BmJjDWUuQG_8LJ/view?usp=sharing">Test Video</a></td>
       <td>Complete</td>
